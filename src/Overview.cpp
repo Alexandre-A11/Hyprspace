@@ -1,24 +1,99 @@
+#include "RedrawScheduler.hpp"
 #include "Overview.hpp"
 #include "Globals.hpp"
+#include <cmath>
 #include <hyprland/src/config/shared/animation/AnimationTree.hpp>
 #include <hyprland/src/managers/fullscreen/FullscreenController.hpp>
 #include <hyprland/src/state/WorkspaceState.hpp>
 #include <hyprland/src/state/MonitorState.hpp>
 
+static double overviewAnimationSpeed(
+    double specific, double inherited
+) {
+    if (std::isfinite(specific) && specific > 0)
+        return specific;
+
+    const double general = config.overrideAnimSpeed->value();
+
+    if (std::isfinite(general) && general > 0)
+        return general;
+
+    return inherited;
+}
+
+void CHyprspaceWidget::updatePanelAnimationSpeed(
+    bool opening
+) {
+    const auto inherited =
+        Config::animationTree()
+            ->getAnimationPropertyConfig("windows")
+            ->pValues.lock();
+
+    if (!inherited || !curAnimationConfig)
+        return;
+
+    curAnimationConfig->internalSpeed =
+        overviewAnimationSpeed(
+            opening
+                ? config.animationOpenSpeed->value()
+                : config.animationCloseSpeed->value(),
+            inherited->internalSpeed
+        );
+
+    curAnimationConfig->internalBezier =
+        overviewAnimationBezier(
+            opening
+                ? config.animationOpenBezier->value()
+                : config.animationCloseBezier->value(),
+            inherited->internalBezier
+        );
+}
+
 CHyprspaceWidget::CHyprspaceWidget(uint64_t inOwnerID) {
     ownerID = inOwnerID;
 
-    curAnimationConfig = *Config::animationTree()->getAnimationPropertyConfig("windows");
+    const auto inheritedAnimation =
+        Config::animationTree()
+            ->getAnimationPropertyConfig("windows")
+            ->pValues.lock();
 
-    // the fuck is pValues???
-    curAnimation = *curAnimationConfig.pValues.lock();
-    *curAnimationConfig.pValues.lock() = curAnimation;
+    curAnimationConfig =
+        makeShared<Hyprutils::Animation::SAnimationPropertyConfig>(
+            *inheritedAnimation
+        );
 
-    if (config.overrideAnimSpeed->value() > 0)
-        curAnimation.internalSpeed = config.overrideAnimSpeed->value();
+    curAnimationConfig->pValues = curAnimationConfig;
 
-    Animation::mgr()->createAnimation(0.F, curYOffset, curAnimationConfig.pValues.lock(), AVARDAMAGE_ENTIRE);
-    Animation::mgr()->createAnimation(0.F, workspaceScrollOffset, curAnimationConfig.pValues.lock(), AVARDAMAGE_ENTIRE);
+    updatePanelAnimationSpeed(true);
+
+    scrollAnimationConfig =
+        makeShared<Hyprutils::Animation::SAnimationPropertyConfig>(
+            *inheritedAnimation
+        );
+
+    scrollAnimationConfig->pValues = scrollAnimationConfig;
+
+    scrollAnimationConfig->internalSpeed =
+        overviewAnimationSpeed(
+            config.animationScrollSpeed->value(),
+            inheritedAnimation->internalSpeed
+        );
+
+    scrollAnimationConfig->internalBezier =
+        overviewAnimationBezier(
+            config.animationScrollBezier->value(),
+            inheritedAnimation->internalBezier
+        );
+
+    Animation::mgr()->createAnimation(
+        0.F, curYOffset,
+        curAnimationConfig, AVARDAMAGE_ENTIRE
+    );
+
+    Animation::mgr()->createAnimation(
+        0.F, workspaceScrollOffset,
+        scrollAnimationConfig, AVARDAMAGE_ENTIRE
+    );
     curYOffset->setValueAndWarp(config.panelHeight->value());
     workspaceScrollOffset->setValueAndWarp(0);
 }
@@ -65,6 +140,13 @@ void CHyprspaceWidget::show() {
         }
     }
 
+    if (!active) {
+        hoverTransitions.clear();
+        layoutTransitions.clear();
+        exitTransitions.clear();
+        updatePanelAnimationSpeed(true);
+    }
+
     active = true;
 
     // panel offset should be handled by swipe event when swiping
@@ -74,11 +156,15 @@ void CHyprspaceWidget::show() {
     }
 
     updateLayout();
-    g_pHyprRenderer->damageMonitor(owner);
-    owner->scheduleFrame();
+    Hyprspace::RedrawScheduler::request(owner);
 }
 
 void CHyprspaceWidget::hide() {
+    cancelWorkspaceDrag();
+    exitTransitions.clear();
+    hoverTransitions.clear();
+    resetAutoScroll();
+    pressedPreviewWindow = {};
     auto owner = getOwner();
     if (!owner) return;
 
@@ -112,6 +198,9 @@ void CHyprspaceWidget::hide() {
     }
     prevFullscreen.clear();
 
+    if (active)
+        updatePanelAnimationSpeed(false);
+
     active = false;
 
     // panel offset should be handled by swipe event when swiping
@@ -121,21 +210,57 @@ void CHyprspaceWidget::hide() {
     }
 
     updateLayout();
-    owner->scheduleFrame();
+    Hyprspace::RedrawScheduler::schedule(owner);
 }
 
 void CHyprspaceWidget::updateConfig() {
-    curAnimationConfig = *Config::animationTree()->getAnimationPropertyConfig("windows");
+    cancelWorkspaceDrag();
+    exitTransitions.clear();
+    layoutTransitions.clear();
+    hoverTransitions.clear();
+    resetAutoScroll();
+    const auto inheritedAnimation =
+        Config::animationTree()
+            ->getAnimationPropertyConfig("windows")
+            ->pValues.lock();
 
-    // the fuck is pValues???
-    curAnimation = *curAnimationConfig.pValues.lock();
-    *curAnimationConfig.pValues.lock() = curAnimation;
+    curAnimationConfig =
+        makeShared<Hyprutils::Animation::SAnimationPropertyConfig>(
+            *inheritedAnimation
+        );
 
-    if (config.overrideAnimSpeed->value() > 0)
-        curAnimation.internalSpeed = config.overrideAnimSpeed->value();
+    curAnimationConfig->pValues = curAnimationConfig;
 
-    Animation::mgr()->createAnimation(0.F, curYOffset, curAnimationConfig.pValues.lock(), AVARDAMAGE_ENTIRE);
-    Animation::mgr()->createAnimation(0.F, workspaceScrollOffset, curAnimationConfig.pValues.lock(), AVARDAMAGE_ENTIRE);
+    updatePanelAnimationSpeed(true);
+
+    scrollAnimationConfig =
+        makeShared<Hyprutils::Animation::SAnimationPropertyConfig>(
+            *inheritedAnimation
+        );
+
+    scrollAnimationConfig->pValues = scrollAnimationConfig;
+
+    scrollAnimationConfig->internalSpeed =
+        overviewAnimationSpeed(
+            config.animationScrollSpeed->value(),
+            inheritedAnimation->internalSpeed
+        );
+
+    scrollAnimationConfig->internalBezier =
+        overviewAnimationBezier(
+            config.animationScrollBezier->value(),
+            inheritedAnimation->internalBezier
+        );
+
+    Animation::mgr()->createAnimation(
+        0.F, curYOffset,
+        curAnimationConfig, AVARDAMAGE_ENTIRE
+    );
+
+    Animation::mgr()->createAnimation(
+        0.F, workspaceScrollOffset,
+        scrollAnimationConfig, AVARDAMAGE_ENTIRE
+    );
     curYOffset->setValueAndWarp(config.panelHeight->value());
     workspaceScrollOffset->setValueAndWarp(0);
 }
