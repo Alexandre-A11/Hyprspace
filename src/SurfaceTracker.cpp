@@ -1,3 +1,4 @@
+#include "Version.hpp"
 #include "SurfaceTracker.hpp"
 #include "RedrawScheduler.hpp"
 
@@ -344,7 +345,7 @@ namespace Hyprspace::SurfaceTracker {
 
         if (json) {
             out << "{\n"
-                << "  \"version\": \"V10.3\",\n"
+                << "  \"version\": \"" << Hyprspace::VERSION << "\",\n"
                 << "  \"running\": "
                 << (running ? "true" : "false") << ",\n"
                 << "  \"registered\": " << registered << ",\n"
@@ -409,7 +410,7 @@ namespace Hyprspace::SurfaceTracker {
 
             out << "\n  ]\n}\n";
         } else {
-            out << "Hyprspace V10.3\n"
+            out << "Hyprspace " << Hyprspace::VERSION << "\n"
                 << "SurfaceTracker: "
                 << (running ? "running" : "stopped") << "\n"
                 << "Registered: " << registered << "\n"

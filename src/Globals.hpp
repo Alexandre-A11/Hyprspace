@@ -227,6 +227,12 @@ struct SConfig {
     SP<Config::Values::CStringValue> exitKey;
 };
 
+// Wake idle outputs when a live change moves or resizes thumbnails.
+// Otherwise the first frame of the transition waits for unrelated damage.
+inline Config::Values::SIntValueOptions layoutRefresh() {
+    return {.refresh = Config::Supplementary::REFRESH_LAYOUTS};
+}
+
 inline SConfig config = {
     .panelBaseColor = makeShared<Config::Values::CColorValue>("plugin:overview:panelColor", "description", CHyprColor(0, 0, 0, 0).getAsHex()),
     .panelBorderColor = makeShared<Config::Values::CColorValue>("plugin:overview:panelBorderColor", "description", CHyprColor(0, 0, 0, 0).getAsHex()),
@@ -235,13 +241,13 @@ inline SConfig config = {
     .workspaceActiveBorder = makeShared<Config::Values::CColorValue>("plugin:overview:workspaceActiveBorder", "description", CHyprColor(1, 1, 1, 0.25).getAsHex()),
     .workspaceInactiveBorder = makeShared<Config::Values::CColorValue>("plugin:overview:workspaceInactiveBorder", "description", CHyprColor(1, 1, 1, 0).getAsHex()),
 
-    .panelHeight = makeShared<Config::Values::CIntValue>("plugin:overview:panelHeight", "description", 250),
+    .panelHeight = makeShared<Config::Values::CIntValue>("plugin:overview:panelHeight", "description", 250, layoutRefresh()),
     .panelBorderWidth = makeShared<Config::Values::CIntValue>("plugin:overview:panelBorderWidth", "description", 2),
-    .workspaceMargin = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceMargin", "description", 12),
-    .panelPaddingX = makeShared<Config::Values::CIntValue>("plugin:overview:panelPaddingX", "Horizontal panel padding", -1),
-    .panelPaddingY = makeShared<Config::Values::CIntValue>("plugin:overview:panelPaddingY", "Vertical panel padding", -1),
-    .workspaceGap = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceGap", "Spacing between workspace thumbnails", -1),
-    .workspaceHeight = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceHeight", "Independent workspace thumbnail height", -1),
+    .workspaceMargin = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceMargin", "description", 12, layoutRefresh()),
+    .panelPaddingX = makeShared<Config::Values::CIntValue>("plugin:overview:panelPaddingX", "Horizontal panel padding", -1, layoutRefresh()),
+    .panelPaddingY = makeShared<Config::Values::CIntValue>("plugin:overview:panelPaddingY", "Vertical panel padding", -1, layoutRefresh()),
+    .workspaceGap = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceGap", "Spacing between workspace thumbnails", -1, layoutRefresh()),
+    .workspaceHeight = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceHeight", "Independent workspace thumbnail height", -1, layoutRefresh()),
     .workspaceBorderSize = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceBorderSize", "description", 1),
     .workspaceRounding = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceRounding", "Workspace corner radius", 12),
     .windowRounding = makeShared<Config::Values::CIntValue>("plugin:overview:windowRounding", "Window preview corner radius", 6),
@@ -272,19 +278,19 @@ inline SConfig config = {
     .workspaceActiveOverlay = makeShared<Config::Values::CColorValue>("plugin:overview:workspaceActiveOverlay", "Active workspace overlay", CHyprColor(0, 0, 0, 0).getAsHex()),
     .workspaceInactiveOverlay = makeShared<Config::Values::CColorValue>("plugin:overview:workspaceInactiveOverlay", "Inactive workspace overlay", CHyprColor(0, 0, 0, 0).getAsHex()),
     .workspaceHoverOverlay = makeShared<Config::Values::CColorValue>("plugin:overview:workspaceHoverOverlay", "Hovered workspace overlay", CHyprColor(0, 0, 0, 0).getAsHex()),
-    .workspaceLabelMode = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceLabelMode", "workspaceLabelMode", 0),
-    .workspaceLabelPosition = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceLabelPosition", "workspaceLabelPosition", 2),
-    .workspaceLabelFontSize = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceLabelFontSize", "workspaceLabelFontSize", 14),
+    .workspaceLabelMode = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceLabelMode", "workspaceLabelMode", 0, layoutRefresh()),
+    .workspaceLabelPosition = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceLabelPosition", "workspaceLabelPosition", 2, layoutRefresh()),
+    .workspaceLabelFontSize = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceLabelFontSize", "workspaceLabelFontSize", 14, layoutRefresh()),
     .workspaceLabelFontFamily = makeShared<Config::Values::CStringValue>("plugin:overview:workspaceLabelFontFamily", "workspaceLabelFontFamily", ""),
     .workspaceLabelColor = makeShared<Config::Values::CColorValue>("plugin:overview:workspaceLabelColor", "workspaceLabelColor", CHyprColor(1, 1, 1, 1).getAsHex()),
     .workspaceLabelActiveColor = makeShared<Config::Values::CColorValue>("plugin:overview:workspaceLabelActiveColor", "workspaceLabelActiveColor", CHyprColor(1, 1, 1, 1).getAsHex()),
     .workspaceLabelHoverColor = makeShared<Config::Values::CColorValue>("plugin:overview:workspaceLabelHoverColor", "workspaceLabelHoverColor", CHyprColor(1, 1, 1, 1).getAsHex()),
     .workspaceLabelBackground = makeShared<Config::Values::CColorValue>("plugin:overview:workspaceLabelBackground", "workspaceLabelBackground", CHyprColor(0, 0, 0, 0).getAsHex()),
-    .workspaceLabelPadding = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceLabelPadding", "workspaceLabelPadding", 4),
+    .workspaceLabelPadding = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceLabelPadding", "workspaceLabelPadding", 4, layoutRefresh()),
     .workspaceLabelRounding = makeShared<Config::Values::CIntValue>("plugin:overview:workspaceLabelRounding", "workspaceLabelRounding", 6),
     .reservedArea = makeShared<Config::Values::CIntValue>("plugin:overview:reservedArea", "description", 0),
     .adaptiveHeight = makeShared<Config::Values::CIntValue>("plugin:overview:adaptiveHeight", "description", 0), // TODO: implement
-    .centerAligned = makeShared<Config::Values::CIntValue>("plugin:overview:centerAligned", "description", 1),
+    .centerAligned = makeShared<Config::Values::CIntValue>("plugin:overview:centerAligned", "description", 1, layoutRefresh()),
     .onBottom = makeShared<Config::Values::CIntValue>("plugin:overview:onBottom", "description", 0), // TODO: implement
     .hideBackgroundLayers = makeShared<Config::Values::CIntValue>("plugin:overview:hideBackgroundLayers", "description", 0),
     .hideTopLayers = makeShared<Config::Values::CIntValue>("plugin:overview:hideTopLayers", "description", 0),
@@ -310,9 +316,9 @@ inline SConfig config = {
     .exitOnClick = makeShared<Config::Values::CIntValue>("plugin:overview:exitOnClick", "description", 1),
     .switchOnDrop = makeShared<Config::Values::CIntValue>("plugin:overview:switchOnDrop", "description", 0),
     .exitOnSwitch = makeShared<Config::Values::CIntValue>("plugin:overview:exitOnSwitch", "description", 0),
-    .showNewWorkspace = makeShared<Config::Values::CIntValue>("plugin:overview:showNewWorkspace", "description", 1),
-    .showEmptyWorkspace = makeShared<Config::Values::CIntValue>("plugin:overview:showEmptyWorkspace", "description", 1),
-    .showSpecialWorkspace = makeShared<Config::Values::CIntValue>("plugin:overview:showSpecialWorkspace", "description", 0),
+    .showNewWorkspace = makeShared<Config::Values::CIntValue>("plugin:overview:showNewWorkspace", "description", 1, layoutRefresh()),
+    .showEmptyWorkspace = makeShared<Config::Values::CIntValue>("plugin:overview:showEmptyWorkspace", "description", 1, layoutRefresh()),
+    .showSpecialWorkspace = makeShared<Config::Values::CIntValue>("plugin:overview:showSpecialWorkspace", "description", 0, layoutRefresh()),
 
     .disableGestures = makeShared<Config::Values::CIntValue>("plugin:overview:disableGestures", "description", 1),
     .reverseSwipe = makeShared<Config::Values::CIntValue>("plugin:overview:reverseSwipe", "description", 0),

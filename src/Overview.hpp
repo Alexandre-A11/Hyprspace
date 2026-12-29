@@ -1,6 +1,7 @@
 #include <string>
 #include <memory>
 #pragma once
+#include "EdgeScroll.hpp"
 #include <chrono>
 #include <map>
 #include <hyprland/src/Compositor.hpp>
@@ -174,8 +175,7 @@ class CHyprspaceWidget {
     double scrollMinimum = 0.0;
     double scrollMaximum = 0.0;
 
-    std::chrono::steady_clock::time_point
-        autoScrollLastFrame{};
+    Hyprspace::EdgeScroll edgeScroll;
 
     void updateAutoScroll();
     void resetAutoScroll();

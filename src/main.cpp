@@ -1,3 +1,4 @@
+#include "Version.hpp"
 #include <hyprland/src/ipc/s1/S1.hpp>
 #include "RedrawScheduler.hpp"
 #include <hyprland/src/desktop/state/GlobalWindowController.hpp>
@@ -1064,7 +1065,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE inHandle) {
 
     CHyprspaceWidget::initNativeDragAnimation();
 
-    return {"Hyprspace", "Workspace overview", "KZdkm", "0.1"};
+    return {"Hyprspace", "Workspace overview", "KZdkm", Hyprspace::VERSION};
 }
 
 APICALL EXPORT void PLUGIN_EXIT() {

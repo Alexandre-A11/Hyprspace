@@ -1043,7 +1043,7 @@ static double effectivePanelPaddingY() {
 }
 
 void CHyprspaceWidget::resetAutoScroll() {
-    autoScrollLastFrame = {};
+    edgeScroll.reset();
 }
 
 void CHyprspaceWidget::updateAutoScroll() {
@@ -1071,15 +1071,16 @@ void CHyprspaceWidget::updateAutoScroll() {
     const auto displacement =
         cursor - previewPressPosition;
 
-    const bool previewDragging =
-        hasPreviewDrag() &&
-        displacement.x * displacement.x +
-        displacement.y * displacement.y > 36.0;
+    const bool previewPressed = hasPreviewDrag();
+    const bool dragging = hasNativeDrag() ||
+        (workspaceDragCaptured && workspaceDragMoved && workspaceDragSource) ||
+        (previewPressed && displacement.x * displacement.x +
+            displacement.y * displacement.y > 36.0);
 
-    if (!(hasNativeDrag() ||
-        (workspaceDragCaptured &&
-         workspaceDragMoved &&
-         workspaceDragSource)) && !previewDragging) {
+    // Do not move a click target before the drag threshold, or fight a swipe
+    // or a wheel animation. Each monitor maintains its own hover timer.
+    if (!dragging && (previewPressed || workspaceDragCaptured || isSwiping() ||
+                      curYOffset->isBeingAnimated() || workspaceScrollOffset->isBeingAnimated())) {
         resetAutoScroll();
         return;
     }
@@ -1094,36 +1095,21 @@ void CHyprspaceWidget::updateAutoScroll() {
     const double width =
         owner->m_transformedSize.x / owner->m_scale;
 
-    const double edge = std::clamp<double>(
+    if (speed <= 0) {
+        resetAutoScroll();
+        return;
+    }
+
+    const double step = edgeScroll.advance(
+        cursor.x - owner->m_position.x, width,
         config.autoScrollEdgeSize->value(),
-        0.0,
-        std::max(0.0, width / 2.0)
+        config.autoScrollAcceleration->value(), dragging,
+        std::chrono::steady_clock::now()
     );
-
-    if (speed <= 0 || edge <= 0) {
-        resetAutoScroll();
+    if (!edgeScroll.active())
         return;
-    }
 
-    const double x = cursor.x - owner->m_position.x;
-
-    double direction = 0.0;
-    double intensity = 0.0;
-
-    if (x >= 0 && x < edge) {
-        direction = 1.0;
-        intensity = 1.0 - x / edge;
-    } else if (x <= width && x > width - edge) {
-        direction = -1.0;
-        intensity = 1.0 - (width - x) / edge;
-    } else {
-        resetAutoScroll();
-        return;
-    }
-
-    if (!config.autoScrollAcceleration->value())
-        intensity = 1.0;
-
+    const int direction = edgeScroll.direction();
     const double current = std::clamp<double>(
         workspaceScrollOffset->value(),
         scrollMinimum,
@@ -1149,26 +1135,8 @@ void CHyprspaceWidget::updateAutoScroll() {
         return;
     }
 
-    const auto now = std::chrono::steady_clock::now();
-
-    double elapsed = 0.0;
-
-    if (autoScrollLastFrame !=
-            std::chrono::steady_clock::time_point{}) {
-        elapsed = std::clamp(
-            std::chrono::duration<double>(
-                now - autoScrollLastFrame
-            ).count(),
-            0.0,
-            0.05
-        );
-    }
-
-    autoScrollLastFrame = now;
-
     const double target = std::clamp(
-        current + direction * intensity *
-            speed * elapsed * owner->m_scale,
+        current + step * speed * owner->m_scale,
         scrollMinimum,
         scrollMaximum
     );
