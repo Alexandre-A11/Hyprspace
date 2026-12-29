@@ -19,16 +19,19 @@ Fork independente do [Hyprspace original](https://github.com/KZDKM/Hyprspace), c
 - Arraste de janelas e reordenação e transferência de workspaces entre monitores.
 - Aparência personalizável, cantos arredondados e animações.
 - Redesenho orientado a eventos.
+- Aplicativo opcional de configuração com prévia, salvamento e perfis.
 
 ## Compatibilidade e instalação
 
-A V10 foi homologada localmente no Hyprland 0.57.2. Outras versões e métodos de instalação ainda precisam de validação. Plugins devem ser compilados com headers compatíveis com a versão instalada do compositor.
+Validado localmente apenas no Hyprland 0.57.2. Outras versões e métodos de instalação ainda precisam de validação. Plugins devem ser compilados com headers compatíveis com a versão instalada do compositor.
 
 A compilação manual utiliza `make all` na raiz do repositório, com as dependências de desenvolvimento do Hyprland instaladas. Não carregue a biblioteca junto com outra versão do Hyprspace. Consulte os guias abaixo.
 
-## Roadmap
+## Horizon Studio
 
-A V11 prevê um aplicativo gráfico opcional de configuração em português e inglês. Ainda não está disponível.
+<img src="assets/studio/overview-pt-BR.png" alt="Janela de configuração do Horizon Studio" width="100%">
+
+Um aplicativo opcional em Qt 6, em português brasileiro e inglês. Não muda nada até você aplicar, nunca edita a sua configuração e guarda backups do que salva. [Guia do Studio](docs/pt-BR/studio.md).
 
 ## Créditos e licença
 
@@ -36,4 +39,4 @@ Baseado no Hyprspace de [KZDKM](https://github.com/KZDKM) e seus colaboradores. 
 
 ## Documentação
 
-[installation](docs/pt-BR/installation.md) · [configuration](docs/pt-BR/configuration.md) · [features](docs/pt-BR/features.md) · [troubleshooting](docs/pt-BR/troubleshooting.md) · [changelog](docs/pt-BR/changelog.md) · [roadmap](docs/pt-BR/roadmap.md)
+[instalação](docs/pt-BR/installation.md) · [Studio](docs/pt-BR/studio.md) · [configuração](docs/pt-BR/configuration.md) · [recursos](docs/pt-BR/features.md) · [solução de problemas](docs/pt-BR/troubleshooting.md) · [histórico](docs/pt-BR/changelog.md) · [planejamento](docs/pt-BR/roadmap.md)

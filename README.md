@@ -19,16 +19,19 @@ An independent fork of [the original Hyprspace](https://github.com/KZDKM/Hyprspa
 - Window dragging and workspace reordering and transfer across monitors.
 - Customizable appearance, rounded corners and animations.
 - Event-driven redraws.
+- Optional settings application with preview, saving and profiles.
 
 ## Compatibility and installation
 
-V10 was functionally validated locally on Hyprland 0.57.2. Other versions and installation methods still require validation. Plugins must be built against headers compatible with the installed compositor version.
+Validated locally on Hyprland 0.57.2 only. Other versions and installation methods still require validation. Plugins must be built against headers compatible with the installed compositor version.
 
 Manual compilation uses `make all` in the repository root, with Hyprland development dependencies installed. Do not load the library alongside another Hyprspace version. See the guides below.
 
-## Roadmap
+## Horizon Studio
 
-V11 plans an optional graphical settings application in English and Brazilian Portuguese. It is not available yet.
+<img src="assets/studio/overview-en.png" alt="Horizon Studio settings window" width="100%">
+
+An optional Qt 6 application in English and Brazilian Portuguese. It changes nothing until you apply, never edits your configuration and keeps backups of what it saves. [Studio guide](docs/en/studio.md).
 
 ## Credits and license
 
@@ -36,4 +39,4 @@ Based on Hyprspace by [KZDKM](https://github.com/KZDKM) and contributors. This f
 
 ## Documentation
 
-[installation](docs/en/installation.md) · [configuration](docs/en/configuration.md) · [features](docs/en/features.md) · [troubleshooting](docs/en/troubleshooting.md) · [changelog](docs/en/changelog.md) · [roadmap](docs/en/roadmap.md)
+[installation](docs/en/installation.md) · [studio](docs/en/studio.md) · [configuration](docs/en/configuration.md) · [features](docs/en/features.md) · [troubleshooting](docs/en/troubleshooting.md) · [changelog](docs/en/changelog.md) · [roadmap](docs/en/roadmap.md)
