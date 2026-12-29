@@ -1,0 +1,2667 @@
+{
+ "schemaVersion": 1,
+ "source": "Hyprspace src/Globals.hpp (Hyprland 0.57.2)",
+ "entries": [
+  {
+   "key": "panelColor",
+   "kind": "Color",
+   "default": "#00000000",
+   "category": 1,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "group": "panel",
+   "name": {
+    "en": "Panel color",
+    "pt": "Cor do painel"
+   },
+   "help": {
+    "en": "Background of the strip.",
+    "pt": "Fundo da faixa."
+   },
+   "keywords": "background fundo"
+  },
+  {
+   "key": "panelBorderColor",
+   "kind": "Color",
+   "default": "#00000000",
+   "category": 1,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "group": "panel",
+   "name": {
+    "en": "Panel border color",
+    "pt": "Cor da borda do painel"
+   },
+   "help": {
+    "en": "Line between the strip and the desktop.",
+    "pt": "Linha entre a faixa e a área de trabalho."
+   }
+  },
+  {
+   "key": "workspaceActiveBackground",
+   "kind": "Color",
+   "default": "#3f000000",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "thumbs",
+   "name": {
+    "en": "Active workspace background",
+    "pt": "Fundo da área ativa"
+   },
+   "help": {
+    "en": "Shown behind the windows of the current workspace.",
+    "pt": "Aparece atrás das janelas da área atual."
+   }
+  },
+  {
+   "key": "workspaceInactiveBackground",
+   "kind": "Color",
+   "default": "#7f000000",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "thumbs",
+   "name": {
+    "en": "Other workspaces background",
+    "pt": "Fundo das outras áreas"
+   },
+   "help": {
+    "en": "Shown behind the windows of the other workspaces.",
+    "pt": "Aparece atrás das janelas das demais áreas."
+   }
+  },
+  {
+   "key": "workspaceActiveBorder",
+   "kind": "Color",
+   "default": "#3fffffff",
+   "category": 1,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "group": "borders",
+   "name": {
+    "en": "Active border color",
+    "pt": "Cor da borda ativa"
+   },
+   "help": {
+    "en": "Outline of the current workspace.",
+    "pt": "Contorno da área atual."
+   }
+  },
+  {
+   "key": "workspaceInactiveBorder",
+   "kind": "Color",
+   "default": "#00ffffff",
+   "category": 1,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "group": "borders",
+   "name": {
+    "en": "Other borders color",
+    "pt": "Cor das outras bordas"
+   },
+   "help": {
+    "en": "Outline of the other workspaces.",
+    "pt": "Contorno das demais áreas."
+   }
+  },
+  {
+   "key": "panelHeight",
+   "kind": "Int",
+   "default": 250,
+   "category": 2,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 1,
+   "max": 10000,
+   "softMin": 80,
+   "softMax": 600,
+   "step": 1,
+   "decimals": 0,
+   "group": "strip",
+   "name": {
+    "en": "Panel height",
+    "pt": "Altura do painel"
+   },
+   "help": {
+    "en": "Size of the workspace strip. Thumbnails grow with it.",
+    "pt": "Tamanho da faixa de miniaturas. Elas crescem junto."
+   },
+   "keywords": "size tamanho strip faixa",
+   "unit": "px"
+  },
+  {
+   "key": "panelBorderWidth",
+   "kind": "Int",
+   "default": 2,
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1000,
+   "softMin": 0,
+   "softMax": 20,
+   "step": 1,
+   "decimals": 0,
+   "group": "panel",
+   "name": {
+    "en": "Panel border",
+    "pt": "Borda do painel"
+   },
+   "help": {
+    "en": "Thickness of the line between the strip and the desktop.",
+    "pt": "Espessura da linha entre a faixa e a área de trabalho."
+   },
+   "keywords": "thickness espessura",
+   "unit": "px"
+  },
+  {
+   "key": "workspaceMargin",
+   "kind": "Int",
+   "default": 12,
+   "category": 2,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1000,
+   "softMin": 0,
+   "softMax": 64,
+   "step": 1,
+   "decimals": 0,
+   "group": "spacing",
+   "name": {
+    "en": "General margin",
+    "pt": "Margem geral"
+   },
+   "help": {
+    "en": "Used by every spacing left on automatic.",
+    "pt": "Usada por todos os espaçamentos deixados no automático."
+   },
+   "keywords": "spacing espaçamento",
+   "unit": "px"
+  },
+  {
+   "key": "panelPaddingX",
+   "kind": "Int",
+   "default": -1,
+   "category": 2,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": -1,
+   "max": 1000,
+   "softMin": -1,
+   "softMax": 64,
+   "step": 1,
+   "decimals": 0,
+   "group": "spacing",
+   "name": {
+    "en": "Side margin",
+    "pt": "Margem lateral"
+   },
+   "help": {
+    "en": "Space at the left and right ends of the strip.",
+    "pt": "Espaço nas pontas esquerda e direita da faixa."
+   },
+   "keywords": "padding horizontal",
+   "unit": "px",
+   "special": {
+    "value": -1,
+    "en": "Same as margin",
+    "pt": "Igual à margem"
+   }
+  },
+  {
+   "key": "panelPaddingY",
+   "kind": "Int",
+   "default": -1,
+   "category": 2,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": -1,
+   "max": 1000,
+   "softMin": -1,
+   "softMax": 64,
+   "step": 1,
+   "decimals": 0,
+   "group": "spacing",
+   "name": {
+    "en": "Vertical margin",
+    "pt": "Margem vertical"
+   },
+   "help": {
+    "en": "Space above and below the thumbnails.",
+    "pt": "Espaço acima e abaixo das miniaturas."
+   },
+   "keywords": "padding",
+   "unit": "px",
+   "special": {
+    "value": -1,
+    "en": "Same as margin",
+    "pt": "Igual à margem"
+   }
+  },
+  {
+   "key": "workspaceGap",
+   "kind": "Int",
+   "default": -1,
+   "category": 2,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": -1,
+   "max": 1000,
+   "softMin": -1,
+   "softMax": 64,
+   "step": 1,
+   "decimals": 0,
+   "group": "spacing",
+   "name": {
+    "en": "Space between workspaces",
+    "pt": "Espaço entre áreas"
+   },
+   "help": {
+    "en": "Distance between neighboring thumbnails.",
+    "pt": "Distância entre miniaturas vizinhas."
+   },
+   "keywords": "gap distância separação espaçamento spacing",
+   "unit": "px",
+   "special": {
+    "value": -1,
+    "en": "Same as margin",
+    "pt": "Igual à margem"
+   }
+  },
+  {
+   "key": "workspaceHeight",
+   "kind": "Int",
+   "default": -1,
+   "category": 2,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": -1,
+   "max": 10000,
+   "softMin": -1,
+   "softMax": 500,
+   "step": 1,
+   "decimals": 0,
+   "group": "strip",
+   "name": {
+    "en": "Thumbnail height",
+    "pt": "Altura das miniaturas"
+   },
+   "help": {
+    "en": "Automatic fills the panel. A larger value is limited to the space available.",
+    "pt": "No automático, ocupa o painel. Um valor maior é limitado ao espaço disponível."
+   },
+   "keywords": "size tamanho",
+   "unit": "px",
+   "special": {
+    "value": -1,
+    "en": "Automatic",
+    "pt": "Automático"
+   }
+  },
+  {
+   "key": "workspaceBorderSize",
+   "kind": "Int",
+   "default": 1,
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1000,
+   "softMin": 0,
+   "softMax": 16,
+   "step": 1,
+   "decimals": 0,
+   "group": "borders",
+   "name": {
+    "en": "General border",
+    "pt": "Borda geral"
+   },
+   "help": {
+    "en": "Used by the active and other borders left on automatic.",
+    "pt": "Usada pelas bordas da área ativa e das outras quando estão no automático."
+   },
+   "keywords": "thickness espessura",
+   "unit": "px"
+  },
+  {
+   "key": "workspaceRounding",
+   "kind": "Int",
+   "default": 12,
+   "category": 1,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 128,
+   "softMin": 0,
+   "softMax": 128,
+   "step": 1,
+   "decimals": 0,
+   "group": "thumbs",
+   "name": {
+    "en": "Workspace corners",
+    "pt": "Cantos das áreas"
+   },
+   "help": {
+    "en": "Rounds the corners of the thumbnails.",
+    "pt": "Arredonda os cantos das miniaturas."
+   },
+   "keywords": "radius raio curva arredondamento",
+   "unit": "px"
+  },
+  {
+   "key": "windowRounding",
+   "kind": "Int",
+   "default": 6,
+   "category": 1,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 128,
+   "softMin": 0,
+   "softMax": 128,
+   "step": 1,
+   "decimals": 0,
+   "group": "thumbs",
+   "name": {
+    "en": "Window corners",
+    "pt": "Cantos das janelas"
+   },
+   "help": {
+    "en": "Rounds the windows inside the thumbnails.",
+    "pt": "Arredonda as janelas dentro das miniaturas."
+   },
+   "keywords": "radius raio curva arredondamento",
+   "unit": "px"
+  },
+  {
+   "key": "panelRounding",
+   "kind": "Int",
+   "default": 0,
+   "category": 1,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 128,
+   "softMin": 0,
+   "softMax": 128,
+   "step": 1,
+   "decimals": 0,
+   "group": "panel",
+   "name": {
+    "en": "Panel corners",
+    "pt": "Cantos do painel"
+   },
+   "help": {
+    "en": "Rounds the corners of the strip.",
+    "pt": "Arredonda os cantos da faixa."
+   },
+   "keywords": "radius raio curva arredondamento",
+   "unit": "px"
+  },
+  {
+   "key": "workspaceActiveBorderSize",
+   "kind": "Int",
+   "default": -1,
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": -1,
+   "max": 1000,
+   "softMin": -1,
+   "softMax": 16,
+   "step": 1,
+   "decimals": 0,
+   "group": "borders",
+   "name": {
+    "en": "Active border",
+    "pt": "Borda da área ativa"
+   },
+   "help": {
+    "en": "Thickness around the current workspace.",
+    "pt": "Espessura ao redor da área atual."
+   },
+   "keywords": "thickness espessura",
+   "unit": "px",
+   "special": {
+    "value": -1,
+    "en": "Automatic",
+    "pt": "Automático"
+   }
+  },
+  {
+   "key": "workspaceInactiveBorderSize",
+   "kind": "Int",
+   "default": -1,
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": -1,
+   "max": 1000,
+   "softMin": -1,
+   "softMax": 16,
+   "step": 1,
+   "decimals": 0,
+   "group": "borders",
+   "name": {
+    "en": "Other borders",
+    "pt": "Borda das outras áreas"
+   },
+   "help": {
+    "en": "Thickness around the other workspaces.",
+    "pt": "Espessura ao redor das demais áreas."
+   },
+   "keywords": "thickness espessura",
+   "unit": "px",
+   "special": {
+    "value": -1,
+    "en": "Automatic",
+    "pt": "Automático"
+   }
+  },
+  {
+   "key": "workspaceDragEnabled",
+   "kind": "Bool",
+   "default": 1,
+   "category": 5,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "wsdrag",
+   "name": {
+    "en": "Reorder workspaces",
+    "pt": "Reordenar áreas"
+   },
+   "help": {
+    "en": "Drag a whole workspace to another position or monitor.",
+    "pt": "Arraste uma área inteira para outra posição ou monitor."
+   },
+   "keywords": "drag arrastar mover"
+  },
+  {
+   "key": "workspaceDragThreshold",
+   "kind": "Float",
+   "default": 6.0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 1,
+   "max": 64,
+   "softMin": 1,
+   "softMax": 50,
+   "step": 0.5,
+   "decimals": 1,
+   "group": "wsdrag",
+   "name": {
+    "en": "Distance to start dragging",
+    "pt": "Distância para começar a arrastar"
+   },
+   "help": {
+    "en": "How far the pointer moves before a click becomes a drag.",
+    "pt": "Quanto o ponteiro anda até o clique virar arraste."
+   },
+   "keywords": "threshold limite",
+   "unit": "px"
+  },
+  {
+   "key": "workspaceDragIndicator",
+   "kind": "Bool",
+   "default": 1,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "wsdrag",
+   "name": {
+    "en": "Drop position line",
+    "pt": "Linha do destino"
+   },
+   "help": {
+    "en": "Shows where the workspace will land.",
+    "pt": "Mostra onde a área será solta."
+   },
+   "keywords": "indicator indicador"
+  },
+  {
+   "key": "workspaceDragIndicatorWidth",
+   "kind": "Float",
+   "default": 4.0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 1,
+   "max": 32,
+   "softMin": 1,
+   "softMax": 20,
+   "step": 0.5,
+   "decimals": 1,
+   "group": "wsdrag",
+   "name": {
+    "en": "Drop line width",
+    "pt": "Largura da linha do destino"
+   },
+   "help": {
+    "en": "Thickness of the drop position line.",
+    "pt": "Espessura da linha que mostra o destino."
+   },
+   "keywords": "indicator indicador",
+   "unit": "px"
+  },
+  {
+   "key": "workspaceDragScale",
+   "kind": "Float",
+   "default": 1.0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0.25,
+   "max": 2,
+   "softMin": 0.25,
+   "softMax": 2,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "wsdrag",
+   "name": {
+    "en": "Dragged workspace size",
+    "pt": "Tamanho da área arrastada"
+   },
+   "help": {
+    "en": "Size of the copy that follows the pointer.",
+    "pt": "Tamanho da cópia que acompanha o ponteiro."
+   },
+   "keywords": "scale escala",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "workspaceDragOpacity",
+   "kind": "Float",
+   "default": 0.95,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "wsdrag",
+   "name": {
+    "en": "Dragged workspace opacity",
+    "pt": "Opacidade da área arrastada"
+   },
+   "help": {
+    "en": "Opacity of the copy that follows the pointer.",
+    "pt": "Opacidade da cópia que acompanha o ponteiro."
+   },
+   "keywords": "transparency transparência",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "workspaceDragSourceOpacity",
+   "kind": "Float",
+   "default": 0.25,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "wsdrag",
+   "name": {
+    "en": "Origin opacity",
+    "pt": "Opacidade da origem"
+   },
+   "help": {
+    "en": "Opacity of the workspace left in place while you drag it.",
+    "pt": "Opacidade da área que fica no lugar enquanto você a arrasta."
+   },
+   "keywords": "transparency transparência",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "workspaceExitAnimation",
+   "kind": "Bool",
+   "default": 1,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "changes",
+   "name": {
+    "en": "Fade out removed workspaces",
+    "pt": "Esmaecer áreas removidas"
+   },
+   "help": {
+    "en": "A workspace that disappears fades out.",
+    "pt": "Uma área que some desaparece aos poucos."
+   },
+   "keywords": "exit saída"
+  },
+  {
+   "key": "workspaceExitDuration",
+   "kind": "Float",
+   "default": 200.0,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 2000,
+   "softMin": 0,
+   "softMax": 1000,
+   "step": 10,
+   "decimals": 0,
+   "group": "changes",
+   "name": {
+    "en": "Removal duration",
+    "pt": "Duração da remoção"
+   },
+   "help": {
+    "en": "Time a removed workspace takes to fade out.",
+    "pt": "Tempo para a área removida desaparecer."
+   },
+   "keywords": "exit saída tempo",
+   "unit": "ms"
+  },
+  {
+   "key": "workspaceEnterAnimation",
+   "kind": "Bool",
+   "default": 1,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "changes",
+   "name": {
+    "en": "Fade in new workspaces",
+    "pt": "Surgir áreas novas aos poucos"
+   },
+   "help": {
+    "en": "A new workspace fades in.",
+    "pt": "Uma área nova aparece gradualmente."
+   },
+   "keywords": "enter entrada"
+  },
+  {
+   "key": "workspaceEnterDuration",
+   "kind": "Float",
+   "default": 200.0,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 2000,
+   "softMin": 0,
+   "softMax": 1000,
+   "step": 10,
+   "decimals": 0,
+   "group": "changes",
+   "name": {
+    "en": "Appearance duration",
+    "pt": "Duração do surgimento"
+   },
+   "help": {
+    "en": "Time a new workspace takes to fade in.",
+    "pt": "Tempo para a área nova aparecer."
+   },
+   "keywords": "enter entrada tempo",
+   "unit": "ms"
+  },
+  {
+   "key": "workspaceLayoutAnimation",
+   "kind": "Bool",
+   "default": 1,
+   "category": 4,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "changes",
+   "name": {
+    "en": "Animate rearranging",
+    "pt": "Animar a reorganização"
+   },
+   "help": {
+    "en": "Thumbnails slide to their new positions.",
+    "pt": "As miniaturas deslizam até a nova posição."
+   },
+   "keywords": "layout movimento"
+  },
+  {
+   "key": "workspaceLayoutDuration",
+   "kind": "Float",
+   "default": 200.0,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 2000,
+   "softMin": 0,
+   "softMax": 1000,
+   "step": 10,
+   "decimals": 0,
+   "group": "changes",
+   "name": {
+    "en": "Rearranging duration",
+    "pt": "Duração da reorganização"
+   },
+   "help": {
+    "en": "Time thumbnails take to reach their new positions.",
+    "pt": "Tempo até as miniaturas chegarem à nova posição."
+   },
+   "keywords": "layout movimento tempo",
+   "unit": "ms"
+  },
+  {
+   "key": "workspaceHoverAnimation",
+   "kind": "Bool",
+   "default": 1,
+   "category": 4,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "changes",
+   "name": {
+    "en": "Animate hover",
+    "pt": "Animar o destaque do ponteiro"
+   },
+   "help": {
+    "en": "The highlight under the pointer changes gradually.",
+    "pt": "O destaque sob o ponteiro muda gradualmente."
+   },
+   "keywords": "hover mouse"
+  },
+  {
+   "key": "workspaceHoverDuration",
+   "kind": "Float",
+   "default": 150.0,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 2000,
+   "softMin": 0,
+   "softMax": 1000,
+   "step": 10,
+   "decimals": 0,
+   "group": "changes",
+   "name": {
+    "en": "Hover duration",
+    "pt": "Duração do destaque"
+   },
+   "help": {
+    "en": "Time the highlight takes to change.",
+    "pt": "Tempo que o destaque leva para mudar."
+   },
+   "keywords": "hover mouse tempo",
+   "unit": "ms"
+  },
+  {
+   "key": "workspaceHoverBorderSize",
+   "kind": "Int",
+   "default": 3,
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 64,
+   "softMin": 0,
+   "softMax": 16,
+   "step": 1,
+   "decimals": 0,
+   "group": "borders",
+   "name": {
+    "en": "Hover border",
+    "pt": "Borda sob o ponteiro"
+   },
+   "help": {
+    "en": "Thickness around the workspace under the pointer.",
+    "pt": "Espessura ao redor da área sob o ponteiro."
+   },
+   "keywords": "mouse realce highlight",
+   "unit": "px"
+  },
+  {
+   "key": "workspaceHoverBorder",
+   "kind": "Color",
+   "default": "#ffffffff",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "borders",
+   "name": {
+    "en": "Hover border color",
+    "pt": "Cor da borda sob o ponteiro"
+   },
+   "help": {
+    "en": "Outline of the workspace under the pointer.",
+    "pt": "Contorno da área sob o ponteiro."
+   },
+   "keywords": "mouse realce"
+  },
+  {
+   "key": "workspaceHoverBackground",
+   "kind": "Color",
+   "default": "#00000000",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "thumbs",
+   "name": {
+    "en": "Hover background",
+    "pt": "Fundo sob o ponteiro"
+   },
+   "help": {
+    "en": "Shown behind the windows of the workspace under the pointer.",
+    "pt": "Aparece atrás das janelas da área sob o ponteiro."
+   },
+   "keywords": "mouse realce"
+  },
+  {
+   "key": "panelOpacity",
+   "kind": "Float",
+   "default": 1.0,
+   "category": 1,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "panel",
+   "name": {
+    "en": "Panel opacity",
+    "pt": "Opacidade do painel"
+   },
+   "help": {
+    "en": "Lower values let the desktop show through the strip.",
+    "pt": "Valores menores deixam a área de trabalho aparecer através da faixa."
+   },
+   "keywords": "transparency transparência alpha",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "workspaceWallpaperOpacity",
+   "kind": "Float",
+   "default": 1.0,
+   "category": 1,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "thumbs",
+   "name": {
+    "en": "Wallpaper opacity",
+    "pt": "Opacidade do papel de parede"
+   },
+   "help": {
+    "en": "Opacity of the wallpaper inside the thumbnails.",
+    "pt": "Opacidade do papel de parede dentro das miniaturas."
+   },
+   "keywords": "transparency transparência background fundo",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "workspaceWindowOpacity",
+   "kind": "Float",
+   "default": 1.0,
+   "category": 1,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "thumbs",
+   "name": {
+    "en": "Window opacity",
+    "pt": "Opacidade das janelas"
+   },
+   "help": {
+    "en": "Lets the wallpaper show through the windows in the thumbnails.",
+    "pt": "Deixa o papel de parede aparecer através das janelas nas miniaturas."
+   },
+   "keywords": "transparency transparência fade",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "workspaceActiveOverlay",
+   "kind": "Color",
+   "default": "#00000000",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "thumbs",
+   "name": {
+    "en": "Active workspace tint",
+    "pt": "Tom sobre a área ativa"
+   },
+   "help": {
+    "en": "Color drawn over the current workspace.",
+    "pt": "Cor aplicada por cima da área atual."
+   },
+   "keywords": "overlay sobreposição"
+  },
+  {
+   "key": "workspaceInactiveOverlay",
+   "kind": "Color",
+   "default": "#00000000",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "thumbs",
+   "name": {
+    "en": "Other workspaces tint",
+    "pt": "Tom sobre as outras áreas"
+   },
+   "help": {
+    "en": "Color drawn over the other workspaces.",
+    "pt": "Cor aplicada por cima das demais áreas."
+   },
+   "keywords": "overlay sobreposição"
+  },
+  {
+   "key": "workspaceHoverOverlay",
+   "kind": "Color",
+   "default": "#00000000",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "thumbs",
+   "name": {
+    "en": "Hover tint",
+    "pt": "Tom sob o ponteiro"
+   },
+   "help": {
+    "en": "Color drawn over the workspace under the pointer.",
+    "pt": "Cor aplicada por cima da área sob o ponteiro."
+   },
+   "keywords": "overlay sobreposição mouse"
+  },
+  {
+   "key": "workspaceLabelMode",
+   "kind": "Int",
+   "default": 0,
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 3,
+   "softMin": 0,
+   "softMax": 3,
+   "step": 1,
+   "decimals": 0,
+   "group": "labels",
+   "name": {
+    "en": "Label",
+    "pt": "Rótulo"
+   },
+   "help": {
+    "en": "What identifies each workspace.",
+    "pt": "O que identifica cada área."
+   },
+   "keywords": "number número name nome label",
+   "options": [
+    {
+     "value": 0,
+     "en": "Hidden",
+     "pt": "Oculto"
+    },
+    {
+     "value": 1,
+     "en": "Number",
+     "pt": "Número"
+    },
+    {
+     "value": 2,
+     "en": "Name",
+     "pt": "Nome"
+    },
+    {
+     "value": 3,
+     "en": "Number and name",
+     "pt": "Número e nome"
+    }
+   ]
+  },
+  {
+   "key": "workspaceLabelPosition",
+   "kind": "Int",
+   "default": 2,
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 2,
+   "softMin": 0,
+   "softMax": 2,
+   "step": 1,
+   "decimals": 0,
+   "group": "labels",
+   "name": {
+    "en": "Label position",
+    "pt": "Posição do rótulo"
+   },
+   "help": {
+    "en": "Where the label appears.",
+    "pt": "Onde o rótulo aparece."
+   },
+   "keywords": "top bottom topo base",
+   "options": [
+    {
+     "value": 0,
+     "en": "Above",
+     "pt": "Acima"
+    },
+    {
+     "value": 1,
+     "en": "Inside",
+     "pt": "Dentro"
+    },
+    {
+     "value": 2,
+     "en": "Below",
+     "pt": "Abaixo"
+    }
+   ]
+  },
+  {
+   "key": "workspaceLabelFontSize",
+   "kind": "Int",
+   "default": 14,
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 8,
+   "max": 48,
+   "softMin": 8,
+   "softMax": 48,
+   "step": 1,
+   "decimals": 0,
+   "group": "labels",
+   "name": {
+    "en": "Label size",
+    "pt": "Tamanho do rótulo"
+   },
+   "help": {
+    "en": "Size of the label text.",
+    "pt": "Tamanho do texto do rótulo."
+   },
+   "keywords": "font fonte",
+   "unit": "px"
+  },
+  {
+   "key": "workspaceLabelFontFamily",
+   "kind": "String",
+   "default": "",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "labels",
+   "name": {
+    "en": "Label font",
+    "pt": "Fonte do rótulo"
+   },
+   "help": {
+    "en": "Font family. Empty uses the default font.",
+    "pt": "Família da fonte. Vazio usa a fonte padrão."
+   },
+   "keywords": "typeface letra"
+  },
+  {
+   "key": "workspaceLabelColor",
+   "kind": "Color",
+   "default": "#ffffffff",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "labels",
+   "name": {
+    "en": "Label color",
+    "pt": "Cor do rótulo"
+   },
+   "help": {
+    "en": "Text color for the other workspaces.",
+    "pt": "Cor do texto das demais áreas."
+   }
+  },
+  {
+   "key": "workspaceLabelActiveColor",
+   "kind": "Color",
+   "default": "#ffffffff",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "labels",
+   "name": {
+    "en": "Active label color",
+    "pt": "Cor do rótulo ativo"
+   },
+   "help": {
+    "en": "Text color for the current workspace.",
+    "pt": "Cor do texto da área atual."
+   }
+  },
+  {
+   "key": "workspaceLabelHoverColor",
+   "kind": "Color",
+   "default": "#ffffffff",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "labels",
+   "name": {
+    "en": "Hover label color",
+    "pt": "Cor do rótulo sob o ponteiro"
+   },
+   "help": {
+    "en": "Text color for the workspace under the pointer.",
+    "pt": "Cor do texto da área sob o ponteiro."
+   },
+   "keywords": "mouse"
+  },
+  {
+   "key": "workspaceLabelBackground",
+   "kind": "Color",
+   "default": "#00000000",
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "labels",
+   "name": {
+    "en": "Label background",
+    "pt": "Fundo do rótulo"
+   },
+   "help": {
+    "en": "Color behind the label text.",
+    "pt": "Cor atrás do texto do rótulo."
+   }
+  },
+  {
+   "key": "workspaceLabelPadding",
+   "kind": "Int",
+   "default": 4,
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 24,
+   "softMin": 0,
+   "softMax": 24,
+   "step": 1,
+   "decimals": 0,
+   "group": "labels",
+   "name": {
+    "en": "Label padding",
+    "pt": "Folga do rótulo"
+   },
+   "help": {
+    "en": "Space between the text and the edge of its background.",
+    "pt": "Espaço entre o texto e a borda do seu fundo."
+   },
+   "keywords": "margin margem",
+   "unit": "px"
+  },
+  {
+   "key": "workspaceLabelRounding",
+   "kind": "Int",
+   "default": 6,
+   "category": 1,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 128,
+   "softMin": 0,
+   "softMax": 32,
+   "step": 1,
+   "decimals": 0,
+   "group": "labels",
+   "name": {
+    "en": "Label corners",
+    "pt": "Cantos do rótulo"
+   },
+   "help": {
+    "en": "Rounds the label background.",
+    "pt": "Arredonda o fundo do rótulo."
+   },
+   "keywords": "radius raio",
+   "unit": "px"
+  },
+  {
+   "key": "reservedArea",
+   "kind": "Int",
+   "default": 0,
+   "category": 6,
+   "advanced": true,
+   "available": true,
+   "effect": "layout",
+   "min": 0,
+   "max": 1000,
+   "softMin": 0,
+   "softMax": 200,
+   "step": 1,
+   "decimals": 0,
+   "group": "desktop",
+   "name": {
+    "en": "Edge offset",
+    "pt": "Afastamento da borda"
+   },
+   "help": {
+    "en": "Extra space between the screen edge and the thumbnails.",
+    "pt": "Espaço extra entre a borda da tela e as miniaturas."
+   },
+   "keywords": "reserved reservada barra",
+   "unit": "px"
+  },
+  {
+   "key": "adaptiveHeight",
+   "kind": "Bool",
+   "default": 0,
+   "category": 2,
+   "advanced": true,
+   "available": false,
+   "effect": "unsupported",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "strip",
+   "name": {
+    "en": "Adaptive height",
+    "pt": "Altura adaptável"
+   },
+   "help": {
+    "en": "Planned: adjust the panel height by itself.",
+    "pt": "Prevista: ajustar sozinha a altura do painel."
+   }
+  },
+  {
+   "key": "centerAligned",
+   "kind": "Bool",
+   "default": 1,
+   "category": 2,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "strip",
+   "name": {
+    "en": "Center the thumbnails",
+    "pt": "Centralizar as miniaturas"
+   },
+   "help": {
+    "en": "When off, they start on the left.",
+    "pt": "Desativado, elas começam pela esquerda."
+   },
+   "keywords": "align alinhamento centro"
+  },
+  {
+   "key": "onBottom",
+   "kind": "Bool",
+   "default": 0,
+   "category": 2,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "strip",
+   "name": {
+    "en": "Panel at the bottom",
+    "pt": "Painel embaixo"
+   },
+   "help": {
+    "en": "Shows the strip at the bottom of the screen.",
+    "pt": "Mostra a faixa na parte inferior da tela."
+   },
+   "keywords": "position posição base inferior top topo"
+  },
+  {
+   "key": "hideBackgroundLayers",
+   "kind": "Bool",
+   "default": 0,
+   "category": 6,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "layers",
+   "name": {
+    "en": "Hide the wallpaper",
+    "pt": "Ocultar o papel de parede"
+   },
+   "help": {
+    "en": "Thumbnails show only the windows, without the wallpaper.",
+    "pt": "As miniaturas mostram só as janelas, sem o papel de parede."
+   },
+   "keywords": "layers camadas background fundo"
+  },
+  {
+   "key": "hideTopLayers",
+   "kind": "Bool",
+   "default": 0,
+   "category": 6,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "layers",
+   "name": {
+    "en": "Hide bars",
+    "pt": "Ocultar barras"
+   },
+   "help": {
+    "en": "Leaves panels and bars out of the thumbnails.",
+    "pt": "Deixa painéis e barras fora das miniaturas."
+   },
+   "keywords": "layers camadas top"
+  },
+  {
+   "key": "hideOverlayLayers",
+   "kind": "Bool",
+   "default": 0,
+   "category": 6,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "layers",
+   "name": {
+    "en": "Hide notifications and overlays",
+    "pt": "Ocultar notificações e sobreposições"
+   },
+   "help": {
+    "en": "Leaves items that float above everything out of the thumbnails.",
+    "pt": "Deixa fora das miniaturas o que flutua por cima de tudo."
+   },
+   "keywords": "layers camadas overlay"
+  },
+  {
+   "key": "drawActiveWorkspace",
+   "kind": "Bool",
+   "default": 1,
+   "category": 6,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "desktop",
+   "name": {
+    "en": "Show the current workspace",
+    "pt": "Mostrar a área atual"
+   },
+   "help": {
+    "en": "When off, the place of the current workspace stays empty.",
+    "pt": "Desativado, o lugar da área atual fica vazio."
+   },
+   "keywords": "active ativa"
+  },
+  {
+   "key": "hideRealLayers",
+   "kind": "Bool",
+   "default": 1,
+   "category": 6,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "layers",
+   "name": {
+    "en": "Hide bars while open",
+    "pt": "Ocultar barras com a visão aberta"
+   },
+   "help": {
+    "en": "Bars and notifications leave the screen while the overview is open.",
+    "pt": "Barras e notificações saem da tela enquanto a visão geral está aberta."
+   },
+   "keywords": "layers camadas"
+  },
+  {
+   "key": "affectStrut",
+   "kind": "Bool",
+   "default": 1,
+   "category": 6,
+   "advanced": true,
+   "available": true,
+   "effect": "layout",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "desktop",
+   "name": {
+    "en": "Make room for the panel",
+    "pt": "Abrir espaço para o painel"
+   },
+   "help": {
+    "en": "Windows shrink so the strip does not cover them.",
+    "pt": "As janelas encolhem para a faixa não cobri-las."
+   },
+   "keywords": "strut reserve reservar"
+  },
+  {
+   "key": "scaleDesktop",
+   "kind": "Bool",
+   "default": 0,
+   "category": 6,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "desktop",
+   "name": {
+    "en": "Scale down the desktop",
+    "pt": "Reduzir a área de trabalho"
+   },
+   "help": {
+    "en": "Shrinks the whole desktop. Only works with \"Make room for the panel\" off.",
+    "pt": "Encolhe toda a área de trabalho. Só funciona com \"Abrir espaço para o painel\" desativado."
+   },
+   "keywords": "scale escala zoom"
+  },
+  {
+   "key": "overrideGaps",
+   "kind": "Bool",
+   "default": 1,
+   "category": 2,
+   "advanced": true,
+   "available": true,
+   "effect": "layout",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "gaps",
+   "name": {
+    "en": "Different gaps while open",
+    "pt": "Espaços diferentes com a visão aberta"
+   },
+   "help": {
+    "en": "Uses the two values below while the overview is open.",
+    "pt": "Usa os dois valores abaixo enquanto a visão geral está aberta."
+   },
+   "keywords": "gaps"
+  },
+  {
+   "key": "gapsIn",
+   "kind": "Int",
+   "default": 20,
+   "category": 2,
+   "advanced": true,
+   "available": true,
+   "effect": "layout",
+   "min": 0,
+   "max": 1000,
+   "softMin": 0,
+   "softMax": 100,
+   "step": 1,
+   "decimals": 0,
+   "group": "gaps",
+   "name": {
+    "en": "Gap between windows",
+    "pt": "Espaço entre janelas"
+   },
+   "help": {
+    "en": "While the overview is open.",
+    "pt": "Enquanto a visão geral está aberta."
+   },
+   "keywords": "gaps internal interno",
+   "unit": "px"
+  },
+  {
+   "key": "gapsOut",
+   "kind": "Int",
+   "default": 60,
+   "category": 2,
+   "advanced": true,
+   "available": true,
+   "effect": "layout",
+   "min": 0,
+   "max": 1000,
+   "softMin": 0,
+   "softMax": 200,
+   "step": 1,
+   "decimals": 0,
+   "group": "gaps",
+   "name": {
+    "en": "Gap to the screen edges",
+    "pt": "Espaço até as bordas da tela"
+   },
+   "help": {
+    "en": "While the overview is open.",
+    "pt": "Enquanto a visão geral está aberta."
+   },
+   "keywords": "gaps external externo",
+   "unit": "px"
+  },
+  {
+   "key": "autoDrag",
+   "kind": "Bool",
+   "default": 1,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "windrag",
+   "name": {
+    "en": "Drag windows from thumbnails",
+    "pt": "Arrastar janelas das miniaturas"
+   },
+   "help": {
+    "en": "Press a window in a thumbnail to move it to another workspace.",
+    "pt": "Pressione uma janela na miniatura para levá-la a outra área."
+   },
+   "keywords": "drag mover"
+  },
+  {
+   "key": "openOnDrag",
+   "kind": "Bool",
+   "default": 0,
+   "category": 5,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "windrag",
+   "name": {
+    "en": "Open when dragging a window",
+    "pt": "Abrir ao arrastar uma janela"
+   },
+   "help": {
+    "en": "The overview appears as soon as you start moving a window.",
+    "pt": "A visão geral aparece quando você começa a mover uma janela."
+   },
+   "keywords": "drag automático"
+  },
+  {
+   "key": "autoScroll",
+   "kind": "Bool",
+   "default": 1,
+   "category": 5,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "scroll",
+   "name": {
+    "en": "Scroll at the edges",
+    "pt": "Rolar pelas bordas"
+   },
+   "help": {
+    "en": "The strip moves when the pointer rests near an end.",
+    "pt": "A faixa anda quando o ponteiro fica perto de uma ponta."
+   },
+   "keywords": "scroll rolagem edge borda"
+  },
+  {
+   "key": "autoScrollSpeed",
+   "kind": "Float",
+   "default": 600.0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 4000,
+   "softMin": 0,
+   "softMax": 4000,
+   "step": 10,
+   "decimals": 0,
+   "group": "scroll",
+   "name": {
+    "en": "Edge scroll speed",
+    "pt": "Velocidade da rolagem pelas bordas"
+   },
+   "help": {
+    "en": "Top speed of the strip.",
+    "pt": "Velocidade máxima da faixa."
+   },
+   "keywords": "scroll rolagem",
+   "unit": "px/s"
+  },
+  {
+   "key": "autoScrollEdgeSize",
+   "kind": "Int",
+   "default": 100,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 10000,
+   "softMin": 0,
+   "softMax": 400,
+   "step": 1,
+   "decimals": 0,
+   "group": "scroll",
+   "name": {
+    "en": "Edge zone",
+    "pt": "Zona da borda"
+   },
+   "help": {
+    "en": "Width of the area that scrolls during a drag. Hovering uses at most 24 px.",
+    "pt": "Largura da região que rola durante um arraste. Sem arrastar, usa no máximo 24 px."
+   },
+   "keywords": "scroll rolagem",
+   "unit": "px"
+  },
+  {
+   "key": "autoScrollAcceleration",
+   "kind": "Bool",
+   "default": 1,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "scroll",
+   "name": {
+    "en": "Gradual acceleration",
+    "pt": "Aceleração gradual"
+   },
+   "help": {
+    "en": "Scrolls faster the closer the pointer is to the end.",
+    "pt": "Rola mais rápido quanto mais perto da ponta estiver o ponteiro."
+   },
+   "keywords": "scroll rolagem"
+  },
+  {
+   "key": "scrollSensitivity",
+   "kind": "Float",
+   "default": 2.0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 20,
+   "softMin": 0,
+   "softMax": 10,
+   "step": 0.1,
+   "decimals": 1,
+   "group": "scroll",
+   "name": {
+    "en": "Wheel sensitivity",
+    "pt": "Sensibilidade da roda"
+   },
+   "help": {
+    "en": "How far the strip moves with each wheel step.",
+    "pt": "Quanto a faixa anda a cada passo da roda do mouse."
+   },
+   "keywords": "scroll rolagem mouse"
+  },
+  {
+   "key": "swipeSensitivity",
+   "kind": "Float",
+   "default": 2.0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 20,
+   "softMin": 0,
+   "softMax": 10,
+   "step": 0.1,
+   "decimals": 1,
+   "group": "gestures",
+   "name": {
+    "en": "Swipe sensitivity",
+    "pt": "Sensibilidade do deslize"
+   },
+   "help": {
+    "en": "How far the strip moves with a horizontal swipe.",
+    "pt": "Quanto a faixa anda com um deslize horizontal."
+   },
+   "keywords": "touchpad gesto"
+  },
+  {
+   "key": "scrollReverse",
+   "kind": "Bool",
+   "default": 0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "scroll",
+   "name": {
+    "en": "Reverse scrolling",
+    "pt": "Inverter a rolagem"
+   },
+   "help": {
+    "en": "Swaps the direction of the horizontal scrolling.",
+    "pt": "Troca o sentido da rolagem horizontal."
+   },
+   "keywords": "scroll direção"
+  },
+  {
+   "key": "exitOnClick",
+   "kind": "Bool",
+   "default": 1,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "closing",
+   "name": {
+    "en": "Close by clicking outside",
+    "pt": "Fechar ao clicar fora"
+   },
+   "help": {
+    "en": "A click outside the thumbnails closes the overview.",
+    "pt": "Um clique fora das miniaturas fecha a visão geral."
+   },
+   "keywords": "exit sair"
+  },
+  {
+   "key": "switchOnDrop",
+   "kind": "Bool",
+   "default": 0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "windrag",
+   "name": {
+    "en": "Follow the dropped window",
+    "pt": "Acompanhar a janela solta"
+   },
+   "help": {
+    "en": "Switches to the workspace that received the window.",
+    "pt": "Muda para a área que recebeu a janela."
+   },
+   "keywords": "drop soltar"
+  },
+  {
+   "key": "exitOnSwitch",
+   "kind": "Bool",
+   "default": 0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "closing",
+   "name": {
+    "en": "Close after switching",
+    "pt": "Fechar ao trocar de área"
+   },
+   "help": {
+    "en": "Choosing a workspace closes the overview.",
+    "pt": "Escolher uma área fecha a visão geral."
+   },
+   "keywords": "exit sair click"
+  },
+  {
+   "key": "showNewWorkspace",
+   "kind": "Bool",
+   "default": 1,
+   "category": 3,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "shown",
+   "name": {
+    "en": "Add a free workspace",
+    "pt": "Acrescentar uma área livre"
+   },
+   "help": {
+    "en": "Adds an empty workspace at the end, besides those Hyprland already keeps. If you already see a free one, leave this off.",
+    "pt": "Soma uma área vazia no final, além das que o Hyprland já mantém. Se você já vê uma livre, deixe desativado."
+   },
+   "keywords": "new novo nova extra next próxima show mostrar persistent persistente"
+  },
+  {
+   "key": "showEmptyWorkspace",
+   "kind": "Bool",
+   "default": 1,
+   "category": 3,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "shown",
+   "name": {
+    "en": "Show empty workspaces",
+    "pt": "Mostrar áreas vazias"
+   },
+   "help": {
+    "en": "Fills the gaps in the numbering with empty workspaces.",
+    "pt": "Preenche os números que faltam com áreas vazias."
+   },
+   "keywords": "empty vazio"
+  },
+  {
+   "key": "showSpecialWorkspace",
+   "kind": "Bool",
+   "default": 0,
+   "category": 3,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "shown",
+   "name": {
+    "en": "Show the special workspace",
+    "pt": "Mostrar a área especial"
+   },
+   "help": {
+    "en": "Includes Hyprland's special workspace.",
+    "pt": "Inclui a área especial do Hyprland."
+   },
+   "keywords": "scratchpad"
+  },
+  {
+   "key": "disableGestures",
+   "kind": "Bool",
+   "default": 1,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "gestures",
+   "name": {
+    "en": "Turn off gestures",
+    "pt": "Desativar gestos"
+   },
+   "help": {
+    "en": "Ignores touchpad gestures.",
+    "pt": "Ignora os gestos do touchpad."
+   },
+   "keywords": "swipe touchpad"
+  },
+  {
+   "key": "reverseSwipe",
+   "kind": "Bool",
+   "default": 0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "gestures",
+   "name": {
+    "en": "Reverse the opening gesture",
+    "pt": "Inverter o gesto de abertura"
+   },
+   "help": {
+    "en": "Swaps the direction that opens the overview.",
+    "pt": "Troca o sentido que abre a visão geral."
+   },
+   "keywords": "swipe touchpad"
+  },
+  {
+   "key": "disableBlur",
+   "kind": "Bool",
+   "default": 0,
+   "category": 7,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "effects",
+   "name": {
+    "en": "Turn off blur",
+    "pt": "Desativar o desfoque"
+   },
+   "help": {
+    "en": "Lighter on the graphics card.",
+    "pt": "Exige menos da placa de vídeo."
+   },
+   "keywords": "blur gpu performance desempenho"
+  },
+  {
+   "key": "overrideAnimSpeed",
+   "kind": "Float",
+   "default": 0.0,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 100,
+   "softMin": 0,
+   "softMax": 20,
+   "step": 0.5,
+   "decimals": 1,
+   "group": "opening",
+   "name": {
+    "en": "General duration",
+    "pt": "Duração geral"
+   },
+   "help": {
+    "en": "Used by opening and closing left on automatic. Automatic follows Hyprland.",
+    "pt": "Usada pela abertura e pelo fechamento deixados no automático. No automático, segue o Hyprland."
+   },
+   "keywords": "speed velocidade tempo",
+   "unit": "ms",
+   "scale": 100,
+   "special": {
+    "value": 0,
+    "en": "Automatic",
+    "pt": "Automático"
+   }
+  },
+  {
+   "key": "animationFade",
+   "kind": "Bool",
+   "default": 1,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "opening",
+   "name": {
+    "en": "Fade",
+    "pt": "Esmaecer"
+   },
+   "help": {
+    "en": "Allows the panel to fade while opening and closing.",
+    "pt": "Permite que o painel esmaeça ao abrir e fechar."
+   },
+   "keywords": "fade transparência"
+  },
+  {
+   "key": "animationFadeOpen",
+   "kind": "Bool",
+   "default": 1,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "opening",
+   "name": {
+    "en": "Fade when opening",
+    "pt": "Esmaecer ao abrir"
+   },
+   "help": {
+    "en": "Needs \"Fade\" on.",
+    "pt": "Precisa de \"Esmaecer\" ativado."
+   }
+  },
+  {
+   "key": "animationFadeClose",
+   "kind": "Bool",
+   "default": 1,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "opening",
+   "name": {
+    "en": "Fade when closing",
+    "pt": "Esmaecer ao fechar"
+   },
+   "help": {
+    "en": "Needs \"Fade\" on.",
+    "pt": "Precisa de \"Esmaecer\" ativado."
+   }
+  },
+  {
+   "key": "animationOpenSpeed",
+   "kind": "Float",
+   "default": 0.0,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 100,
+   "softMin": 0,
+   "softMax": 20,
+   "step": 0.5,
+   "decimals": 1,
+   "group": "opening",
+   "name": {
+    "en": "Opening duration",
+    "pt": "Duração da abertura"
+   },
+   "help": {
+    "en": "Automatic uses the general duration.",
+    "pt": "No automático, usa a duração geral."
+   },
+   "keywords": "speed velocidade tempo",
+   "unit": "ms",
+   "scale": 100,
+   "special": {
+    "value": 0,
+    "en": "Automatic",
+    "pt": "Automático"
+   }
+  },
+  {
+   "key": "animationCloseSpeed",
+   "kind": "Float",
+   "default": 0.0,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 100,
+   "softMin": 0,
+   "softMax": 20,
+   "step": 0.5,
+   "decimals": 1,
+   "group": "opening",
+   "name": {
+    "en": "Closing duration",
+    "pt": "Duração do fechamento"
+   },
+   "help": {
+    "en": "Automatic uses the general duration.",
+    "pt": "No automático, usa a duração geral."
+   },
+   "keywords": "speed velocidade tempo",
+   "unit": "ms",
+   "scale": 100,
+   "special": {
+    "value": 0,
+    "en": "Automatic",
+    "pt": "Automático"
+   }
+  },
+  {
+   "key": "animationScrollSpeed",
+   "kind": "Float",
+   "default": 0.0,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "reload",
+   "min": 0,
+   "max": 100,
+   "softMin": 0,
+   "softMax": 20,
+   "step": 0.5,
+   "decimals": 1,
+   "group": "opening",
+   "name": {
+    "en": "Scrolling duration",
+    "pt": "Duração da rolagem"
+   },
+   "help": {
+    "en": "Automatic uses the general duration.",
+    "pt": "No automático, usa a duração geral."
+   },
+   "keywords": "speed velocidade scroll",
+   "unit": "ms",
+   "scale": 100,
+   "special": {
+    "value": 0,
+    "en": "Automatic",
+    "pt": "Automático"
+   }
+  },
+  {
+   "key": "animationDragSpeed",
+   "kind": "Float",
+   "default": 0.0,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "reload",
+   "min": 0,
+   "max": 100,
+   "softMin": 0,
+   "softMax": 20,
+   "step": 0.5,
+   "decimals": 1,
+   "group": "dragging",
+   "name": {
+    "en": "Drag duration",
+    "pt": "Duração do arraste"
+   },
+   "help": {
+    "en": "Time of the effects while dragging a window. Automatic follows Hyprland.",
+    "pt": "Tempo dos efeitos ao arrastar uma janela. No automático, segue o Hyprland."
+   },
+   "keywords": "speed velocidade drag",
+   "unit": "ms",
+   "scale": 100,
+   "special": {
+    "value": 0,
+    "en": "Automatic",
+    "pt": "Automático"
+   }
+  },
+  {
+   "key": "animationBezier",
+   "kind": "String",
+   "default": "",
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "curves",
+   "name": {
+    "en": "General curve",
+    "pt": "Curva geral"
+   },
+   "help": {
+    "en": "Name of a Hyprland curve. Empty follows Hyprland.",
+    "pt": "Nome de uma curva do Hyprland. Vazio segue o Hyprland."
+   },
+   "keywords": "bezier easing"
+  },
+  {
+   "key": "animationOpenBezier",
+   "kind": "String",
+   "default": "",
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "curves",
+   "name": {
+    "en": "Opening curve",
+    "pt": "Curva da abertura"
+   },
+   "help": {
+    "en": "Empty uses the general curve.",
+    "pt": "Vazio usa a curva geral."
+   },
+   "keywords": "bezier easing"
+  },
+  {
+   "key": "animationCloseBezier",
+   "kind": "String",
+   "default": "",
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "curves",
+   "name": {
+    "en": "Closing curve",
+    "pt": "Curva do fechamento"
+   },
+   "help": {
+    "en": "Empty uses the general curve.",
+    "pt": "Vazio usa a curva geral."
+   },
+   "keywords": "bezier easing"
+  },
+  {
+   "key": "animationScrollBezier",
+   "kind": "String",
+   "default": "",
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "reload",
+   "group": "curves",
+   "name": {
+    "en": "Scrolling curve",
+    "pt": "Curva da rolagem"
+   },
+   "help": {
+    "en": "Empty uses the general curve.",
+    "pt": "Vazio usa a curva geral."
+   },
+   "keywords": "bezier easing"
+  },
+  {
+   "key": "animationDragBezier",
+   "kind": "String",
+   "default": "",
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "reload",
+   "group": "curves",
+   "name": {
+    "en": "Drag curve",
+    "pt": "Curva do arraste"
+   },
+   "help": {
+    "en": "Empty follows Hyprland.",
+    "pt": "Vazio segue o Hyprland."
+   },
+   "keywords": "bezier easing"
+  },
+  {
+   "key": "dragAlpha",
+   "kind": "Float",
+   "default": 0.2,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "windrag",
+   "name": {
+    "en": "Real window opacity",
+    "pt": "Opacidade da janela real"
+   },
+   "help": {
+    "en": "Opacity of the full-size window while you drag it over the overview.",
+    "pt": "Opacidade da janela em tamanho real enquanto você a arrasta sobre a visão geral."
+   },
+   "keywords": "transparency transparência",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "dragPreviewScale",
+   "kind": "Float",
+   "default": 1.0,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0.25,
+   "max": 2,
+   "softMin": 0.25,
+   "softMax": 2,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "windrag",
+   "name": {
+    "en": "Dragged window size",
+    "pt": "Tamanho da janela arrastada"
+   },
+   "help": {
+    "en": "Size of the copy that follows the pointer.",
+    "pt": "Tamanho da cópia que acompanha o ponteiro."
+   },
+   "keywords": "scale escala",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "dragPreviewOpacity",
+   "kind": "Float",
+   "default": 0.95,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "windrag",
+   "name": {
+    "en": "Dragged window opacity",
+    "pt": "Opacidade da janela arrastada"
+   },
+   "help": {
+    "en": "Opacity of the copy that follows the pointer.",
+    "pt": "Opacidade da cópia que acompanha o ponteiro."
+   },
+   "keywords": "transparency transparência",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "dragDestinationOpacity",
+   "kind": "Float",
+   "default": 0.5,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "windrag",
+   "name": {
+    "en": "Destination preview opacity",
+    "pt": "Opacidade da prévia do destino"
+   },
+   "help": {
+    "en": "Shows how the window will fit in the target workspace.",
+    "pt": "Mostra como a janela ficará na área de destino."
+   },
+   "keywords": "transparency transparência",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "dragGhostOpacity",
+   "kind": "Float",
+   "default": 0.5,
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 0.05,
+   "decimals": 2,
+   "group": "windrag",
+   "name": {
+    "en": "Simple preview opacity",
+    "pt": "Opacidade da prévia simples"
+   },
+   "help": {
+    "en": "Used when the exact position cannot be predicted.",
+    "pt": "Usada quando não é possível prever a posição exata."
+   },
+   "keywords": "ghost transparência",
+   "unit": "%",
+   "scale": 100
+  },
+  {
+   "key": "dragScaleAnimation",
+   "kind": "Bool",
+   "default": 1,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "dragging",
+   "name": {
+    "en": "Animate drag size",
+    "pt": "Animar o tamanho no arraste"
+   },
+   "help": {
+    "en": "A dragged window shrinks gradually over the thumbnails.",
+    "pt": "A janela arrastada encolhe aos poucos sobre as miniaturas."
+   },
+   "keywords": "scale escala"
+  },
+  {
+   "key": "dragOpacityAnimation",
+   "kind": "Bool",
+   "default": 1,
+   "category": 4,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "dragging",
+   "name": {
+    "en": "Animate drag opacity",
+    "pt": "Animar a opacidade no arraste"
+   },
+   "help": {
+    "en": "The dragged copy fades gradually.",
+    "pt": "A cópia arrastada muda de opacidade aos poucos."
+   },
+   "keywords": "transparência"
+  },
+  {
+   "key": "exitKey",
+   "kind": "String",
+   "default": "Escape",
+   "category": 5,
+   "advanced": true,
+   "available": true,
+   "effect": "session",
+   "group": "closing",
+   "name": {
+    "en": "Closing key",
+    "pt": "Tecla para fechar"
+   },
+   "help": {
+    "en": "Key that closes the overview. Empty turns it off.",
+    "pt": "Tecla que fecha a visão geral. Vazio desativa."
+   },
+   "keywords": "escape esc"
+  }
+ ]
+}

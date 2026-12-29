@@ -43,3 +43,4 @@ meson-out
 meson-info
 meson-logs
 meson-private
+/settings-build/
