@@ -10,6 +10,7 @@
 | Salvamento | Arquivo separado, backups exatos, escrita atômica e restauração verificada |
 | Interface | [Horizon Preferences](horizon-ux.md), prévia simulada, busca, teclado, temas claro e escuro, dois idiomas |
 | Perfis | Arquivos versionados, importação validada, exportação e recuperação |
+| Posição das janelas (V11.1) | Janelas novas distribuídas em áreas, com limite e regras por app |
 
 ## Próximos passos
 

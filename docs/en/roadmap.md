@@ -10,6 +10,7 @@
 | Saving | Separate file, exact backups, atomic writes and verified restoration |
 | Interface | [Horizon Preferences](horizon-ux.md), simulated preview, search, keyboard, light and dark themes, two languages |
 | Profiles | Versioned files, validated import, export and recovery |
+| Window placement (V11.1) | New windows spread across workspaces, with a limit and rules per app |
 
 ## Next
 

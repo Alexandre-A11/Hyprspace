@@ -19,6 +19,7 @@ Fork independente do [Hyprspace original](https://github.com/KZDKM/Hyprspace), c
 - Arraste de janelas e reordenação e transferência de workspaces entre monitores.
 - Aparência personalizável, cantos arredondados e animações.
 - Redesenho orientado a eventos.
+- [Distribuição opcional de janelas novas](docs/pt-BR/features.md#janelas-em-áreas-próprias) entre workspaces, com limite e regras por app.
 - Aplicativo opcional de configuração com prévia, salvamento e perfis.
 
 ## Compatibilidade e instalação

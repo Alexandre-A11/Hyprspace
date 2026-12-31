@@ -27,6 +27,8 @@ Os valores salvos ficam em um arquivo próprio, `horizon-studio.lua`, e têm pri
 
 ## Janelas e apps
 
+<img src="../../assets/studio/windows-pt-BR.png" alt="Página Janelas e apps com limite de duas janelas, um grupo e uma exceção" width="100%">
+
 Esta página define [onde as janelas abrem](features.md#janelas-em-áreas-próprias) e quantas cabem em cada área. Para criar uma regra, escolha um app entre os que estão abertos, ou digite a classe da janela, e marque área própria, onde você está ou um grupo. Renomear um grupo vale para todos os apps dele. As regras passam pelo mesmo rascunho, revisão e salvamento dos outros ajustes.
 
 ## Perfis

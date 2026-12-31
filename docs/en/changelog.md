@@ -2,11 +2,12 @@
 
 [English](../en/changelog.md) · [Português (Brasil)](../pt-BR/changelog.md) · [README](../../README.md)
 
-## Unreleased
+## V11.1
 
 - New option to spread windows across workspaces, one per workspace or up to a limit you choose, and rules per app: apart, where you are, or together with a group of apps. Off by default. [How it works](features.md#windows-in-their-own-workspace).
 - Horizon Studio has a page for them, choosing among the apps open now.
 - Horizon Studio can be [installed](installation.md#horizon-studio) with a menu entry and icon, and opened with a key.
+- 109 options described, 79 editable in Studio.
 
 ## V11
 

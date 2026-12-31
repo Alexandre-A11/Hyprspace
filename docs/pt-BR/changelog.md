@@ -2,11 +2,12 @@
 
 [English](../en/changelog.md) · [Português (Brasil)](../pt-BR/changelog.md) · [README](../../README.pt-BR.md)
 
-## Ainda não publicado
+## V11.1
 
 - Nova opção para distribuir as janelas em áreas, uma por área ou até um limite que você escolhe, e regras por app: separado, onde você está ou junto com um grupo de apps. Vem desligada. [Como funciona](features.md#janelas-em-áreas-próprias).
 - O Horizon Studio tem uma página para elas, com escolha entre os apps abertos.
 - O Horizon Studio pode ser [instalado](installation.md#horizon-studio) com entrada no menu e ícone, e aberto com uma tecla.
+- 109 opções descritas, 79 editáveis no Studio.
 
 ## V11
 

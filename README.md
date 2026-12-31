@@ -19,6 +19,7 @@ An independent fork of [the original Hyprspace](https://github.com/KZDKM/Hyprspa
 - Window dragging and workspace reordering and transfer across monitors.
 - Customizable appearance, rounded corners and animations.
 - Event-driven redraws.
+- Optional [placement of new windows](docs/en/features.md#windows-in-their-own-workspace) across workspaces, with a limit and rules per app.
 - Optional settings application with preview, saving and profiles.
 
 ## Compatibility and installation

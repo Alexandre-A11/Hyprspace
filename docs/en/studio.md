@@ -27,6 +27,8 @@ Saved values live in their own file, `horizon-studio.lua`, and take priority ove
 
 ## Windows and apps
 
+<img src="../../assets/studio/windows-en.png" alt="Windows and apps page with a limit of two windows, a group and an exception" width="100%">
+
 This page sets [where windows open](features.md#windows-in-their-own-workspace) and how many fit in a workspace. For a rule, pick an app among the ones open now, or type its window class, and choose its own workspace, where you are, or a group. Renaming a group renames it for every app in it. Rules go through the same draft, review and save as any other setting.
 
 ## Profiles

@@ -1,5 +1,5 @@
 #pragma once
 
 namespace Hyprspace {
-    inline constexpr char VERSION[] = "V11.0";
+    inline constexpr char VERSION[] = "V11.1";
 }
