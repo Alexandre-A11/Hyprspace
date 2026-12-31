@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-- New option to open every window in its own workspace, and rules per app: apart, where you are, or together with a group of apps. Both are off by default. [How it works](features.md#windows-in-their-own-workspace).
+- New option to spread windows across workspaces, one per workspace or up to a limit you choose, and rules per app: apart, where you are, or together with a group of apps. Off by default. [How it works](features.md#windows-in-their-own-workspace).
 - Horizon Studio has a page for them, choosing among the apps open now.
 
 ## V11

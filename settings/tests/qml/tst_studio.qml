@@ -730,6 +730,22 @@ Item {
         }
         function controller() { return fakeSetup.controller }
 
+        function test_windowLimitGoesWithTheOption() {
+            integrate()
+            openRules()
+            click("switch:workspacePerWindow")
+            typeInto(findChild(studio, "number:workspaceWindowLimit"), "3")
+            compare(studio.draft.workspaceWindowLimit, 3)
+            typeInto(findChild(studio, "number:workspaceWindowLimit"), "0") // no workspace takes zero windows
+            verify(studio.draft.workspaceWindowLimit !== 0)
+            typeInto(findChild(studio, "number:workspaceWindowLimit"), "3")
+            applyDraft()
+            compare(fakeSetup.fakeValue("workspaceWindowLimit"), 3)
+            click("save")
+            waitIdle()
+            verify(fakeSetup.readFile("horizon-studio.lua").indexOf("workspaceWindowLimit = 3") > 0)
+        }
+
         function test_rulesTypedRemovedAndUndone() {
             failOnWarning(/AppRulesSection/)
             setLive(0, "mpv=here")

@@ -41,7 +41,7 @@ class EngineTest : public QObject {
         const auto    r = engine.refresh();
         QVERIFY(r.ok);
         QCOMPARE(r.code, "refreshed");
-        QCOMPARE(r.values.size(), 108);
+        QCOMPARE(r.values.size(), 109);
         QCOMPARE(fake.calls.size(), 1);
         QCOMPARE(fake.calls[0][0], "--batch");
         QCOMPARE(r.values.value("panelHeight"), QVariant(qlonglong(250)));
@@ -68,8 +68,8 @@ class EngineTest : public QObject {
         SessionEngine engine(schema, fake);
         const auto    r = engine.refresh();
         QVERIFY(r.ok);
-        QCOMPARE(r.values.size(), 108);
-        QCOMPARE(fake.calls.size(), 109);
+        QCOMPARE(r.values.size(), 109);
+        QCOMPARE(fake.calls.size(), 110);
     }
 
     void refreshReportsPerKeyErrors() {
@@ -84,7 +84,7 @@ class EngineTest : public QObject {
         QCOMPARE(r.errors.value("panelHeight").toString(), "malformed_response");
         QCOMPARE(r.errors.value("panelOpacity").toString(), "wrong_option");
         QCOMPARE(r.errors.value("workspaceGap").toString(), "wrong_type");
-        QCOMPARE(r.values.size(), 105);
+        QCOMPARE(r.values.size(), 106);
         QVERIFY(!r.values.contains("panelHeight"));
     }
 
@@ -95,7 +95,7 @@ class EngineTest : public QObject {
         const auto    r = engine.refresh();
         QVERIFY(!r.ok);
         QVERIFY(r.values.isEmpty());
-        QCOMPARE(r.errors.size(), 108);
+        QCOMPARE(r.errors.size(), 109);
         QCOMPARE(r.errors.value("panelHeight").toString(), "missing_option");
     }
 
@@ -105,7 +105,7 @@ class EngineTest : public QObject {
         SessionEngine engine(schema, fake);
         const auto    r = engine.refresh();
         QVERIFY(!r.ok);
-        QCOMPARE(r.errors.size(), 108);
+        QCOMPARE(r.errors.size(), 109);
         QCOMPARE(r.errors.value("exitKey").toString(), "timeout");
         QCOMPARE(fake.calls.size(), 1); // no per-key retries against a stalled compositor
     }
@@ -117,7 +117,7 @@ class EngineTest : public QObject {
         SessionEngine engine(schema, fake);
         const auto    r = engine.refresh();
         QCOMPARE(r.values.size(), 6);
-        QCOMPARE(r.errors.size(), 102);
+        QCOMPARE(r.errors.size(), 103);
         QCOMPARE(fake.calls.size(), 1 + 7);
     }
 
@@ -126,7 +126,7 @@ class EngineTest : public QObject {
         fake.notStarted = true;
         SessionEngine engine(schema, fake);
         const auto    r = engine.refresh();
-        QCOMPARE(r.errors.size(), 108);
+        QCOMPARE(r.errors.size(), 109);
         QCOMPARE(r.errors.value("panelHeight").toString(), "process_failed");
     }
 
@@ -519,7 +519,7 @@ class EngineTest : public QObject {
             QTest::newRow(qPrintable(def.key)) << def.key;
             ++count;
         }
-        QCOMPARE(count, 78);
+        QCOMPARE(count, 79);
     }
 
     void writableOptionRoundTrip() {
@@ -761,7 +761,7 @@ class EngineTest : public QObject {
         QVERIFY(!controller.refresh()); // busy guard
         QVERIFY(finished.wait(5000));
         QVERIFY(controller.loaded());
-        QCOMPARE(controller.values().size(), 108);
+        QCOMPARE(controller.values().size(), 109);
 
         QVERIFY(controller.apply({{"panelHeight", 333}}));
         QVERIFY(controller.busy());

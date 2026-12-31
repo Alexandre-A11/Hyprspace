@@ -2072,14 +2072,39 @@
    "decimals": 0,
    "group": "placement",
    "name": {
-    "en": "Open every window in its own workspace",
-    "pt": "Abrir cada janela em uma área própria"
+    "en": "Spread windows across workspaces",
+    "pt": "Distribuir as janelas em áreas"
    },
    "help": {
-    "en": "New windows go to the next free workspace of the same monitor. Dialogs stay with their app.",
-    "pt": "Janelas novas vão para a próxima área livre do mesmo monitor. Diálogos ficam com o app."
+    "en": "New windows go to the next workspace of the same monitor with room. Dialogs stay with their app.",
+    "pt": "Janelas novas vão para a próxima área com espaço no mesmo monitor. Diálogos ficam com o app."
    },
-   "keywords": "workspace per window separate new screen tela janela separada dividir split auto"
+   "keywords": "workspace per window own separate new screen tela janela própria separada dividir split auto"
+  },
+  {
+   "key": "workspaceWindowLimit",
+   "kind": "Int",
+   "default": 1,
+   "category": 8,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 1,
+   "max": 100,
+   "softMin": 1,
+   "softMax": 10,
+   "step": 1,
+   "decimals": 0,
+   "group": "placement",
+   "name": {
+    "en": "Windows per workspace",
+    "pt": "Janelas por área"
+   },
+   "help": {
+    "en": "How many windows a workspace takes before the next one is used. Works with the option above on.",
+    "pt": "Quantas janelas uma área recebe antes de passar para a próxima. Vale com a opção acima ligada."
+   },
+   "keywords": "limit limite maximum máximo apps count quantidade"
   },
   {
    "key": "workspaceAppRules",
@@ -2096,8 +2121,8 @@
     "pt": "Regras por app"
    },
    "help": {
-    "en": "Choose where each app opens. A rule applies even when the option above is off.",
-    "pt": "Escolha onde cada app abre. A regra vale mesmo com a opção acima desligada."
+    "en": "Choose where each app opens. Rules apply even when windows are not spread.",
+    "pt": "Escolha onde cada app abre. As regras valem mesmo sem distribuir as janelas."
    },
    "keywords": "application aplicativo exception exceção group grupo together junto workspace"
   },

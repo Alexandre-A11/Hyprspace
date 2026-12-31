@@ -27,7 +27,7 @@ Os valores salvos ficam em um arquivo próprio, `horizon-studio.lua`, e têm pri
 
 ## Janelas e apps
 
-Esta página define [onde as janelas abrem](features.md#janelas-em-áreas-próprias). Escolha um app entre os que estão abertos, ou digite a classe da janela, e marque área própria, onde você está ou um grupo. Renomear um grupo vale para todos os apps dele. As regras passam pelo mesmo rascunho, revisão e salvamento dos outros ajustes.
+Esta página define [onde as janelas abrem](features.md#janelas-em-áreas-próprias) e quantas cabem em cada área. Para criar uma regra, escolha um app entre os que estão abertos, ou digite a classe da janela, e marque área própria, onde você está ou um grupo. Renomear um grupo vale para todos os apps dele. As regras passam pelo mesmo rascunho, revisão e salvamento dos outros ajustes.
 
 ## Perfis
 
@@ -35,7 +35,7 @@ Um perfil guarda, com um nome, os valores ativos de todos os ajustes editáveis,
 
 ## Limites
 
-- O Studio edita 78 das 108 opções. Cores, outros textos, reservas de layout e opções que exigem recarga aparecem somente para leitura, para não substituir as cores do tema nem as expressões Lua.
+- O Studio edita 79 das 109 opções. Cores, outros textos, reservas de layout e opções que exigem recarga aparecem somente para leitura, para não substituir as cores do tema nem as expressões Lua.
 - A prévia é simulada. Não mostra desfoque, animações, arraste nem sobreposições de cor.
 - Alterações da sessão valem até o Hyprland recarregar a configuração.
 - Testado somente no Hyprland 0.57.2, com configuração em Lua, e Qt 6.12.1.

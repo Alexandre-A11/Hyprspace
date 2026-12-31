@@ -932,6 +932,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE inHandle) {
     HyprlandAPI::addConfigValueV2(pHandle, config.showEmptyWorkspace);
     HyprlandAPI::addConfigValueV2(pHandle, config.showSpecialWorkspace);
     HyprlandAPI::addConfigValueV2(pHandle, config.workspacePerWindow);
+    HyprlandAPI::addConfigValueV2(pHandle, config.workspaceWindowLimit);
     HyprlandAPI::addConfigValueV2(pHandle, config.workspaceAppRules);
 
     HyprlandAPI::addConfigValueV2(pHandle, config.disableGestures);

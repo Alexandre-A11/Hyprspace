@@ -23,7 +23,9 @@ With `autoScrollAcceleration` enabled, speed ranges from 20% to 100% of `autoScr
 
 ## Windows in their own workspace
 
-With `workspacePerWindow`, every new window opens in the next free workspace of the same monitor and the view follows it. If the current workspace is empty, the window stays there. Rules per app make exceptions: an app can always open apart, always open where you are, or share a workspace with a group of apps, whatever its number. Both are off until you set them. [Options and examples](configuration.md#windows-and-apps).
+With `workspacePerWindow`, every new window opens in the next free workspace of the same monitor and the view follows it. If the current workspace is empty, the window stays there. `workspaceWindowLimit` lets each workspace take more windows before the next one is used. Rules per app make exceptions: an app can always open apart, always open where you are, or share a workspace with a group of apps, whatever its number. Everything is off until you set it. [Options and examples](configuration.md#windows-and-apps).
+
+The limit counts windows, not apps, and leaves out dialogs. Apps that open apart, groups and fullscreen windows do not share their workspace with others because of it, and a group can grow past it.
 
 These stay where Hyprland puts them:
 

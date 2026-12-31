@@ -4,7 +4,7 @@
 
 ## Ainda não publicado
 
-- Nova opção para abrir cada janela em uma área própria, e regras por app: separado, onde você está ou junto com um grupo de apps. As duas vêm desligadas. [Como funciona](features.md#janelas-em-áreas-próprias).
+- Nova opção para distribuir as janelas em áreas, uma por área ou até um limite que você escolhe, e regras por app: separado, onde você está ou junto com um grupo de apps. Vem desligada. [Como funciona](features.md#janelas-em-áreas-próprias).
 - O Horizon Studio tem uma página para elas, com escolha entre os apps abertos.
 
 ## V11

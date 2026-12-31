@@ -2,7 +2,7 @@
 
 [English](../en/configuration.md) · [Português (Brasil)](../pt-BR/configuration.md) · [README](../../README.pt-BR.md)
 
-As opções pertencem a `plugin.overview`. Todas podem ser definidas na configuração Lua do Hyprland. O [Horizon Studio](studio.md) edita 78 delas com prévia.
+As opções pertencem a `plugin.overview`. Todas podem ser definidas na configuração Lua do Hyprland. O [Horizon Studio](studio.md) edita 79 delas com prévia.
 
 ```lua
 hl.config({plugin = {overview = {
@@ -91,12 +91,14 @@ end)
 
 | Opção | Tipo | Padrão | Faixa | Descrição |
 |---|---|---|---|---|
-| `workspacePerWindow` | Bool | `0` | 0 / 1 | **Abrir cada janela em uma área própria.** Janelas novas vão para a próxima área livre do mesmo monitor. Diálogos ficam com o app. |
-| `workspaceAppRules` | String | `""` | Regras | **Regras por app.** Escolha onde cada app abre. A regra vale mesmo com a opção acima desligada. |
+| `workspacePerWindow` | Bool | `0` | 0 / 1 | **Distribuir as janelas em áreas.** Janelas novas vão para a próxima área com espaço no mesmo monitor. Diálogos ficam com o app. |
+| `workspaceWindowLimit` | Int | `1` | 1 a 100 | **Janelas por área.** Quantas janelas uma área recebe antes de passar para a próxima. Vale com a opção acima ligada. |
+| `workspaceAppRules` | String | `""` | Regras | **Regras por app.** Escolha onde cada app abre. As regras valem mesmo sem distribuir as janelas. |
 
 ```lua
 hl.config({ plugin = { overview = {
 	workspacePerWindow = 1,
+	workspaceWindowLimit = 2,
 	workspaceAppRules = "org.gnome.Calculator=here;discord=group:Conversa;Spotify=group:Conversa",
 } } })
 ```

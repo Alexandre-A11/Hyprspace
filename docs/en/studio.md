@@ -27,7 +27,7 @@ Saved values live in their own file, `horizon-studio.lua`, and take priority ove
 
 ## Windows and apps
 
-This page sets [where windows open](features.md#windows-in-their-own-workspace). Pick an app among the ones open now, or type its window class, and choose its own workspace, where you are, or a group. Renaming a group renames it for every app in it. Rules go through the same draft, review and save as any other setting.
+This page sets [where windows open](features.md#windows-in-their-own-workspace) and how many fit in a workspace. For a rule, pick an app among the ones open now, or type its window class, and choose its own workspace, where you are, or a group. Renaming a group renames it for every app in it. Rules go through the same draft, review and save as any other setting.
 
 ## Profiles
 
@@ -35,7 +35,7 @@ A profile keeps the active values of every editable setting under a name, except
 
 ## Limits
 
-- Studio edits 78 of the 108 options. Colors, other text, layout reservations and options that need a reload are shown but read-only, so theme colors and Lua expressions are not replaced.
+- Studio edits 79 of the 109 options. Colors, other text, layout reservations and options that need a reload are shown but read-only, so theme colors and Lua expressions are not replaced.
 - The preview is simulated. It does not show blur, animations, dragging or color overlays.
 - Session changes last until Hyprland reloads its configuration.
 - Tested only on Hyprland 0.57.2 with the Lua configuration and Qt 6.12.1.

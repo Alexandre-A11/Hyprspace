@@ -21,11 +21,11 @@ class CoreTest : public QObject {
 
   private slots:
     void builtinSchemaShape() {
-        QCOMPARE(schema.entries().size(), 108);
+        QCOMPARE(schema.entries().size(), 109);
         int writable = 0;
         for (const auto& d : schema.entries())
             writable += d.sessionWritable();
-        QCOMPARE(writable, 78);
+        QCOMPARE(writable, 79);
         for (const char* key : {"animationScrollSpeed", "animationDragSpeed", "animationScrollBezier", "animationDragBezier"})
             QCOMPARE(def(key).effect, Effect::Reload);
         for (const char* key : {"affectStrut", "overrideGaps", "gapsIn", "gapsOut", "reservedArea"})

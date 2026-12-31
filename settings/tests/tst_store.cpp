@@ -79,11 +79,11 @@ class StoreTest : public QObject {
             for (const auto& d : schema.entries())
                 if (d.sessionWritable())
                     values[d.key] = d.isAppRules() ? QVariant(upper ? "firefox=own;Minecraft%201.21=group:Chat" : "") : QVariant(upper ? d.max : d.min);
-            QCOMPARE(values.size(), 78);
+            QCOMPARE(values.size(), 79);
             QVERIFY(save(values).ok);
             const auto loaded = store->load();
             QCOMPARE(loaded.state, "loaded");
-            QCOMPARE(loaded.values.size(), 78);
+            QCOMPARE(loaded.values.size(), 79);
             for (const auto& [key, value] : values.asKeyValueRange())
                 QVERIFY2(sameValue(*schema.find(key), loaded.values[key], value), qPrintable(key));
         }

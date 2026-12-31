@@ -12,6 +12,7 @@
 #include <hyprland/src/desktop/view/window/Window.hpp>
 #include <hyprland/src/desktop/view/window/WindowGroupMembership.hpp>
 #include <hyprland/src/desktop/view/window/WindowMetadata.hpp>
+#include <hyprland/src/managers/fullscreen/FullscreenController.hpp>
 
 namespace Hyprspace::WindowPlacement {
 
@@ -19,6 +20,14 @@ static std::vector<CHyprSignalListener> g_hooks;
 
 // Windows that opened without a class. Some applications set it a moment later.
 static std::vector<PHLWINDOWREF> g_unnamed;
+
+// The last window that began to open over a fullscreen one. Hyprland may end that
+// fullscreen before the new window can be placed.
+static PHLWINDOWREF g_overFullscreen;
+
+static bool fullscreen(const PHLWINDOW& window) {
+    return window && Fullscreen::controller()->getFullscreenModes(window).internal == Fullscreen::FSMODE_FULLSCREEN;
+}
 
 static std::string appOf(const PHLWINDOW& window) {
     const auto& initial = window->metadata().initialAppID();
@@ -35,23 +44,46 @@ static bool belongsToAnother(const PHLWINDOW& window) {
     return window->backend().parent() || traits.modal || traits.transient || traits.overrideRedirect || appOf(window).starts_with("xdg-desktop-portal");
 }
 
-static bool isEmpty(const PHLWORKSPACE& workspace, const PHLWINDOW& except) {
-    for (const auto& other : Desktop::windowState()->windows())
-        if (other && other != except && other->mapped() && other->m_workspace == workspace && !pinned(other))
+// Empty, or with fewer than `limit` windows. Apps that asked for a workspace of their
+// own or for a group, and fullscreen windows such as games, do not share by the limit.
+static bool hasRoom(const PHLWORKSPACE& workspace, const PHLWINDOW& except, int64_t limit, const std::vector<AppRules::Rule>& rules) {
+    bool    empty = true;
+    int64_t count = 0;
+
+    for (const auto& other : Desktop::windowState()->windows()) {
+        if (!other || other == except || !other->mapped() || other->m_workspace != workspace || pinned(other))
+            continue;
+
+        empty = false;
+
+        if (limit <= 1)
+            break;
+
+        if (belongsToAnother(other))
+            continue;
+
+        const auto rule = AppRules::find(rules, appOf(other));
+
+        if ((rule && rule->placement != AppRules::Placement::Here) || fullscreen(other))
             return false;
-    return true;
+
+        ++count;
+    }
+
+    return empty || (limit > 1 && count < limit);
 }
 
-static PHLWORKSPACE ownWorkspace(const PHLWINDOW& window, const PHLMONITOR& monitor) {
+// The current workspace if it has room, or the next one of the same monitor that does.
+static PHLWORKSPACE nextWorkspace(const PHLWINDOW& window, const PHLMONITOR& monitor, int64_t limit, const std::vector<AppRules::Rule>& rules) {
     const auto current = window->m_workspace;
 
-    if (isEmpty(current, window))
+    if (hasRoom(current, window, g_overFullscreen.lock() == window ? 1 : limit, rules))
         return current;
 
     const auto size = numWorkspaces > 0 ? numWorkspaces : 1000;
     const auto id   = AppRules::nextFree(current->numberedID().value_or(0), size, [&](int64_t candidate) {
         if (const auto existing = findNumberedWorkspace(candidate))
-            return existing->m_monitor.lock() == monitor && isEmpty(existing, window);
+            return existing->m_monitor.lock() == monitor && hasRoom(existing, window, limit, rules);
 
         const auto bound = Config::workspaceRuleMgr()->getBoundMonitorForWS(std::to_string(candidate));
         return !bound || bound == monitor;
@@ -107,7 +139,7 @@ static void place(const PHLWINDOW& window, bool named) {
         target = groupWorkspace(window, monitor, rules, rule->group);
 
     if (!target)
-        target = ownWorkspace(window, monitor);
+        target = nextWorkspace(window, monitor, rule ? 1 : config.workspaceWindowLimit->value(), rules);
 
     if (!target || target == window->m_workspace)
         return;
@@ -122,6 +154,11 @@ static void place(const PHLWINDOW& window, bool named) {
 void initialize() {
     auto& events = Event::bus()->m_events.window;
 
+    g_hooks.push_back(events.openEarly.listen([](PHLWINDOW window) {
+        const auto workspace = window ? window->m_workspace : nullptr;
+        const auto covered   = workspace ? Fullscreen::controller()->getFullscreenWindow(workspace) : nullptr;
+        g_overFullscreen     = covered != window && fullscreen(covered) ? PHLWINDOWREF(window) : PHLWINDOWREF();
+    }));
     g_hooks.push_back(events.openLate.listen([](PHLWINDOW window) {
         if (window && appOf(window).empty())
             g_unnamed.emplace_back(window);
@@ -138,6 +175,7 @@ void initialize() {
 void shutdown() {
     g_hooks.clear();
     g_unnamed.clear();
+    g_overFullscreen.reset();
 }
 
 } // namespace Hyprspace::WindowPlacement

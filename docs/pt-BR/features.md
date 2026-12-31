@@ -23,7 +23,9 @@ Com `autoScrollAcceleration` ativo, a velocidade varia entre 20% e 100% de `auto
 
 ## Janelas em áreas próprias
 
-Com `workspacePerWindow`, cada janela nova abre na próxima área de trabalho livre do mesmo monitor, e a tela acompanha. Se a área atual estiver vazia, a janela fica nela. Regras por app criam exceções: um app pode abrir sempre separado, sempre onde você está ou dividir uma área com um grupo de apps, seja qual for o número dela. As duas opções vêm desligadas. [Opções e exemplos](configuration.md#janelas-e-apps).
+Com `workspacePerWindow`, cada janela nova abre na próxima área de trabalho livre do mesmo monitor, e a tela acompanha. Se a área atual estiver vazia, a janela fica nela. Com `workspaceWindowLimit`, cada área recebe mais janelas antes de passar para a próxima. Regras por app criam exceções: um app pode abrir sempre separado, sempre onde você está ou dividir uma área com um grupo de apps, seja qual for o número dela. Tudo vem desligado. [Opções e exemplos](configuration.md#janelas-e-apps).
+
+O limite conta janelas, não apps, e deixa os diálogos de fora. Apps que abrem separados, grupos e janelas em tela cheia não dividem a área com outros por causa dele, e um grupo pode passar do limite.
 
 Estas janelas ficam onde o Hyprland as coloca:
 

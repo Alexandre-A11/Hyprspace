@@ -148,7 +148,7 @@ class TransportTest : public QObject {
 
     void roundTripAndConflict() {
         auto baseline = run([&] { return engine.refresh(); });
-        QCOMPARE(baseline.values.size(), 108);
+        QCOMPARE(baseline.values.size(), 109);
         auto applied = run([&] { return engine.apply({{"panelHeight", 311}, {"panelOpacity", 0.91}}, baseline.values); });
         QVERIFY2(applied.ok, qPrintable(applied.detail + applied.code));
         QCOMPARE(server.state["panelHeight"].toInt(), 311);
@@ -185,10 +185,10 @@ class TransportTest : public QObject {
                 continue;
             edits.insert(def.key, edgeValue(def, sameValue(def, baseline.values.value(def.key), edgeValue(def, false))));
         }
-        QCOMPARE(edits.size(), 78);
+        QCOMPARE(edits.size(), 79);
         const auto result = run([&] { return engine.apply(edits, baseline.values); });
         QVERIFY2(result.ok, qPrintable(result.code + result.key + result.detail));
-        QCOMPARE(result.changed.size(), 78);
+        QCOMPARE(result.changed.size(), 79);
         QVERIFY(run([&] { return engine.undo(); }).ok);
         QCOMPARE(run([&] { return engine.refresh(); }).values, baseline.values);
         QCOMPARE(writes, 2);

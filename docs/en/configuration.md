@@ -2,7 +2,7 @@
 
 [English](../en/configuration.md) · [Português (Brasil)](../pt-BR/configuration.md) · [README](../../README.md)
 
-Options belong to `plugin.overview`. Every option can be set in the Hyprland Lua configuration. [Horizon Studio](studio.md) edits 78 of them with a preview.
+Options belong to `plugin.overview`. Every option can be set in the Hyprland Lua configuration. [Horizon Studio](studio.md) edits 79 of them with a preview.
 
 ```lua
 hl.config({plugin = {overview = {
@@ -91,12 +91,14 @@ end)
 
 | Option | Type | Default | Range | Description |
 |---|---|---|---|---|
-| `workspacePerWindow` | Bool | `0` | 0 / 1 | **Open every window in its own workspace.** New windows go to the next free workspace of the same monitor. Dialogs stay with their app. |
-| `workspaceAppRules` | String | `""` | Rules | **Rules per app.** Choose where each app opens. A rule applies even when the option above is off. |
+| `workspacePerWindow` | Bool | `0` | 0 / 1 | **Spread windows across workspaces.** New windows go to the next workspace of the same monitor with room. Dialogs stay with their app. |
+| `workspaceWindowLimit` | Int | `1` | 1 to 100 | **Windows per workspace.** How many windows a workspace takes before the next one is used. Works with the option above on. |
+| `workspaceAppRules` | String | `""` | Rules | **Rules per app.** Choose where each app opens. Rules apply even when windows are not spread. |
 
 ```lua
 hl.config({ plugin = { overview = {
 	workspacePerWindow = 1,
+	workspaceWindowLimit = 2,
 	workspaceAppRules = "org.gnome.Calculator=here;discord=group:Chat;Spotify=group:Chat",
 } } })
 ```
