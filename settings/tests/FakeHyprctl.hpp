@@ -15,6 +15,13 @@
 
 #include <functional>
 
+// A value at either edge of a writable setting.
+inline QVariant edgeValue(const Horizon::SettingDef& def, bool upper) {
+    if (def.isAppRules())
+        return upper ? QStringLiteral("firefox=own;Minecraft%201.21=group:Divers%C3%A3o") : QString();
+    return upper ? def.max : def.min;
+}
+
 class FakeHyprctl final : public Horizon::ICommandRunner {
   public:
     explicit FakeHyprctl(const Horizon::SettingsSchema& schema) : m_schema(schema) {
@@ -34,6 +41,7 @@ class FakeHyprctl final : public Horizon::ICommandRunner {
     QMap<QString, QVariant> state;
     QList<QStringList>      calls;
     QStringList             evals;
+    QByteArray              clients = "[]"; // hyprctl -j clients
 
     // Fault injection.
     bool                  notStarted       = false;
@@ -90,6 +98,11 @@ class FakeHyprctl final : public Horizon::ICommandRunner {
             r.stdOut   = parts.join("\n\n\n") + "\n";
             return r;
         }
+        if (args == QStringList{"-j", "clients"}) {
+            r.exitCode = 0;
+            r.stdOut   = clients;
+            return r;
+        }
         if (args.size() == 2 && args[0] == "eval") {
             const int index = evals.size();
             evals.append(args[1]);
@@ -139,9 +152,23 @@ class FakeHyprctl final : public Horizon::ICommandRunner {
         return QJsonDocument(o).toJson(QJsonDocument::Compact);
     }
 
+    // Lua decimal escapes, the only ones Studio writes.
+    static QVariant unescaped(const QString& literal) {
+        QByteArray out;
+        const auto in = literal.toUtf8();
+        for (qsizetype i = 1; i < in.size() - 1; ++i) {
+            if (in[i] == '\\') {
+                out += static_cast<char>(in.mid(i + 1, 3).toInt());
+                i += 3;
+            } else
+                out += in[i];
+        }
+        return QString::fromUtf8(out);
+    }
+
     QString evaluate(const QString& code) {
         static const QRegularExpression wrapper(QStringLiteral("^hl\\.config\\(\\{plugin = \\{overview = \\{(.*)\\}\\}\\}\\)$"));
-        static const QRegularExpression assignment(QStringLiteral("^([A-Za-z][A-Za-z0-9]*) = (-?[0-9]+(\\.[0-9]+)?)$"));
+        static const QRegularExpression assignment(QStringLiteral("^([A-Za-z][A-Za-z0-9]*) = (-?[0-9]+(\\.[0-9]+)?|\"[^\"]*\")$"));
         static const QRegularExpression guard(QStringLiteral(
             R"(^local expected = \{([^}]+)\} for k,v in pairs\(expected\) do .* end end (hl\.config.*)$)"));
         const auto gated = guard.match(code);
@@ -150,8 +177,9 @@ class FakeHyprctl final : public Horizon::ICommandRunner {
         for (const auto& item : gated.captured(1).split(", ")) {
             const auto field = assignment.match(item);
             const auto key = field.captured(1);
-            if (!field.hasMatch() || !state.contains(key) || pluginMissing ||
-                QString::number(state.value(key).toDouble(), 'f', 6) != QString::number(field.captured(2).toDouble(), 'f', 6))
+            const bool text = field.captured(2).startsWith('"');
+            if (!field.hasMatch() || !state.contains(key) || pluginMissing || (text && state.value(key) != unescaped(field.captured(2))) || (!text &&
+                QString::number(state.value(key).toDouble(), 'f', 6) != QString::number(field.captured(2).toDouble(), 'f', 6)))
                 return "error: horizon_conflict:" + key;
         }
         const auto m = wrapper.match(gated.captured(2));
@@ -183,6 +211,9 @@ class FakeHyprctl final : public Horizon::ICommandRunner {
                 }
                 if (!ignoreWrites.contains(key))
                     state.insert(key, a.captured(2).toLongLong());
+            } else if (a.captured(2).startsWith('"')) {
+                if (!ignoreWrites.contains(key))
+                    state.insert(key, unescaped(a.captured(2)));
             } else {
                 errors.append("error: error setting 'plugin.overview." + key + "': bad type");
             }

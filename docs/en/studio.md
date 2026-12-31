@@ -25,13 +25,17 @@ pcall(require, "horizon-studio")
 
 Saved values live in their own file, `horizon-studio.lua`, and take priority over your configuration. In **Profiles & backups** you can remove one to hand control back to your configuration, or restore an earlier backup. [How saving works](../../settings/docs/V11.2B-persistence.md).
 
+## Windows and apps
+
+This page sets [where windows open](features.md#windows-in-their-own-workspace). Pick an app among the ones open now, or type its window class, and choose its own workspace, where you are, or a group. Renaming a group renames it for every app in it. Rules go through the same draft, review and save as any other setting.
+
 ## Profiles
 
-A profile keeps the active values of every editable setting under a name. Using one prepares a draft for review. Profiles can be exported and imported; a file with any problem is refused and changes nothing. [Profile details and file format](../../settings/docs/V11.4-profiles.md).
+A profile keeps the active values of every editable setting under a name, except the rules per app. Using one prepares a draft for review. Profiles can be exported and imported; a file with any problem is refused and changes nothing. [Profile details and file format](../../settings/docs/V11.4-profiles.md).
 
 ## Limits
 
-- Studio edits 76 of the 106 options. Colors, text, layout reservations and options that need a reload are shown but read-only, so theme colors and Lua expressions are not replaced.
+- Studio edits 78 of the 108 options. Colors, other text, layout reservations and options that need a reload are shown but read-only, so theme colors and Lua expressions are not replaced.
 - The preview is simulated. It does not show blur, animations, dragging or color overlays.
 - Session changes last until Hyprland reloads its configuration.
 - Tested only on Hyprland 0.57.2 with the Lua configuration and Qt 6.12.1.

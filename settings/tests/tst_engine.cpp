@@ -1,6 +1,7 @@
 #include "FakeHyprctl.hpp"
 #include "SessionController.hpp"
 #include "SessionEngine.hpp"
+#include "Values.hpp"
 
 #include <QSignalSpy>
 #include <QtTest>
@@ -40,7 +41,7 @@ class EngineTest : public QObject {
         const auto    r = engine.refresh();
         QVERIFY(r.ok);
         QCOMPARE(r.code, "refreshed");
-        QCOMPARE(r.values.size(), 106);
+        QCOMPARE(r.values.size(), 108);
         QCOMPARE(fake.calls.size(), 1);
         QCOMPARE(fake.calls[0][0], "--batch");
         QCOMPARE(r.values.value("panelHeight"), QVariant(qlonglong(250)));
@@ -67,8 +68,8 @@ class EngineTest : public QObject {
         SessionEngine engine(schema, fake);
         const auto    r = engine.refresh();
         QVERIFY(r.ok);
-        QCOMPARE(r.values.size(), 106);
-        QCOMPARE(fake.calls.size(), 107);
+        QCOMPARE(r.values.size(), 108);
+        QCOMPARE(fake.calls.size(), 109);
     }
 
     void refreshReportsPerKeyErrors() {
@@ -83,7 +84,7 @@ class EngineTest : public QObject {
         QCOMPARE(r.errors.value("panelHeight").toString(), "malformed_response");
         QCOMPARE(r.errors.value("panelOpacity").toString(), "wrong_option");
         QCOMPARE(r.errors.value("workspaceGap").toString(), "wrong_type");
-        QCOMPARE(r.values.size(), 103);
+        QCOMPARE(r.values.size(), 105);
         QVERIFY(!r.values.contains("panelHeight"));
     }
 
@@ -94,7 +95,7 @@ class EngineTest : public QObject {
         const auto    r = engine.refresh();
         QVERIFY(!r.ok);
         QVERIFY(r.values.isEmpty());
-        QCOMPARE(r.errors.size(), 106);
+        QCOMPARE(r.errors.size(), 108);
         QCOMPARE(r.errors.value("panelHeight").toString(), "missing_option");
     }
 
@@ -104,7 +105,7 @@ class EngineTest : public QObject {
         SessionEngine engine(schema, fake);
         const auto    r = engine.refresh();
         QVERIFY(!r.ok);
-        QCOMPARE(r.errors.size(), 106);
+        QCOMPARE(r.errors.size(), 108);
         QCOMPARE(r.errors.value("exitKey").toString(), "timeout");
         QCOMPARE(fake.calls.size(), 1); // no per-key retries against a stalled compositor
     }
@@ -116,7 +117,7 @@ class EngineTest : public QObject {
         SessionEngine engine(schema, fake);
         const auto    r = engine.refresh();
         QCOMPARE(r.values.size(), 6);
-        QCOMPARE(r.errors.size(), 100);
+        QCOMPARE(r.errors.size(), 102);
         QCOMPARE(fake.calls.size(), 1 + 7);
     }
 
@@ -125,7 +126,7 @@ class EngineTest : public QObject {
         fake.notStarted = true;
         SessionEngine engine(schema, fake);
         const auto    r = engine.refresh();
-        QCOMPARE(r.errors.size(), 106);
+        QCOMPARE(r.errors.size(), 108);
         QCOMPARE(r.errors.value("panelHeight").toString(), "process_failed");
     }
 
@@ -518,7 +519,7 @@ class EngineTest : public QObject {
             QTest::newRow(qPrintable(def.key)) << def.key;
             ++count;
         }
-        QCOMPARE(count, 76);
+        QCOMPARE(count, 78);
     }
 
     void writableOptionRoundTrip() {
@@ -527,8 +528,8 @@ class EngineTest : public QObject {
         SessionEngine engine(schema, fake);
         const auto& def = *schema.find(key);
         const auto baseline = engine.refresh().values;
-        for (const double boundary : {def.min, def.max}) {
-            if (baseline.value(key).toDouble() == boundary)
+        for (const auto& boundary : {edgeValue(def, false), edgeValue(def, true)}) {
+            if (sameValue(def, baseline.value(key), boundary))
                 continue;
             const auto result = engine.apply({{key, boundary}}, baseline);
             QVERIFY2(result.ok, qPrintable(result.code));
@@ -540,10 +541,49 @@ class EngineTest : public QObject {
             QCOMPARE(engine.refresh().values, baseline);
             QVERIFY(!engine.canUndo());
         }
+        if (!def.isNumeric())
+            return;
         const int writes = fake.evalCount();
         for (const double outside : {def.min - 1, def.max + 1})
             QCOMPARE(engine.apply({{key, outside}}, baseline).code, "out_of_range");
         QCOMPARE(fake.evalCount(), writes);
+    }
+
+    // Hand-written text comes back exactly as the user had it.
+    void rulesUndoKeepsTheOriginalSpelling() {
+        FakeHyprctl   fake(schema);
+        SessionEngine engine(schema, fake);
+        const QString original = QStringLiteral(" firefox = own ; café \"x\\\" = here");
+        fake.state["workspaceAppRules"] = original;
+        const auto baseline = engine.refresh().values;
+        QVERIFY(engine.apply({{"workspaceAppRules", "mpv = here"}}, baseline).ok);
+        QCOMPARE(fake.state["workspaceAppRules"].toString(), "mpv=here");
+        QVERIFY(engine.undo().ok);
+        QCOMPARE(fake.state["workspaceAppRules"].toString(), original);
+        QCOMPARE(engine.apply({{"workspaceAppRules", "mpv=sideways"}}, baseline).code, "invalid_rules");
+    }
+
+    void openAppsAreListedOnce() {
+        auto  owned = std::make_unique<FakeHyprctl>(schema);
+        auto* fake  = owned.get();
+        fake->clients = R"([{"class":"x","initialClass":"Firefox","title":"Página"},{"class":"firefox","initialClass":"firefox","title":"b"},
+                            {"class":"Spotify","initialClass":"","title":"c"},{"class":"","initialClass":"","title":"d"}])";
+        SessionController controller(schema, std::move(owned));
+        QVERIFY(controller.readApps());
+        QSignalSpy done(&controller, &SessionController::finished);
+        QVERIFY(done.wait(5000));
+        QCOMPARE(controller.openApps(), (QVariantList{QVariantMap{{"app", "Firefox"}, {"title", "Página"}}, QVariantMap{{"app", "Spotify"}, {"title", "c"}}}));
+        QVERIFY(fake->evals.isEmpty());
+        QVERIFY(!controller.loaded()); // says nothing about settings
+    }
+
+    void ruleTextRoundTrips() {
+        SessionController controller(schema, std::make_unique<FakeHyprctl>(schema));
+        const QVariantList rules{QVariantMap{{"app", "a;b=c"}, {"placement", "own"}, {"group", ""}}, QVariantMap{{"app", "d"}, {"placement", "group"}, {"group", "Conversa é"}}};
+        const auto         back = controller.appRules(controller.appRulesText(rules));
+        QCOMPARE(back.value("rules").toList(), rules);
+        QVERIFY(back.value("clean").toBool());
+        QVERIFY(!controller.appRules("a=own;b=?").value("clean").toBool());
     }
 
     void applyNoOp() {
@@ -721,7 +761,7 @@ class EngineTest : public QObject {
         QVERIFY(!controller.refresh()); // busy guard
         QVERIFY(finished.wait(5000));
         QVERIFY(controller.loaded());
-        QCOMPARE(controller.values().size(), 106);
+        QCOMPARE(controller.values().size(), 108);
 
         QVERIFY(controller.apply({{"panelHeight", 333}}));
         QVERIFY(controller.busy());

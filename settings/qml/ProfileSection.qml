@@ -65,8 +65,8 @@ ColumnLayout {
         Layout.fillWidth: true
         font.pixelSize: Theme.help
         color: Theme.secondary
-        text: section.t("Guarde os valores ativos com um nome e volte a eles quando quiser. Usar um perfil prepara um rascunho para você revisar. Cores e textos não entram, porque vêm do seu tema.",
-                        "Keep the active values under a name and return to them whenever you like. Using a profile prepares a draft for you to review. Colors and text are not included, because they come from your theme.")
+        text: section.t("Guarde os valores ativos com um nome e volte a eles quando quiser. Usar um perfil prepara um rascunho para você revisar. Cores, textos e regras por app não entram.",
+                        "Keep the active values under a name and return to them whenever you like. Using a profile prepares a draft for you to review. Colors, text and rules per app are not included.")
     }
 
     RowLayout {

@@ -2,6 +2,11 @@
 
 [English](../en/changelog.md) · [Português (Brasil)](../pt-BR/changelog.md) · [README](../../README.md)
 
+## Unreleased
+
+- New option to open every window in its own workspace, and rules per app: apart, where you are, or together with a group of apps. Both are off by default. [How it works](features.md#windows-in-their-own-workspace).
+- Horizon Studio has a page for them, choosing among the apps open now.
+
 ## V11
 
 Adds [Horizon Studio](studio.md), an optional settings application in English and Brazilian Portuguese:

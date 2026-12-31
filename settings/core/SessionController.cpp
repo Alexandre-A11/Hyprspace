@@ -1,6 +1,12 @@
 #include "SessionController.hpp"
 
+#include "../../src/AppRules.hpp"
 #include "Values.hpp"
+
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QSet>
 
 #include <QtConcurrent/QtConcurrentRun>
 
@@ -53,6 +59,35 @@ bool SessionController::apply(const QVariantMap& draft) {
 
 bool SessionController::undo() {
     return start(QStringLiteral("undo"), [this] { return m_engine.undo(); });
+}
+
+// One entry per application, in the order Hyprland lists the windows.
+static QVariantList openApplications(const QByteArray& clients) {
+    QVariantList out;
+    QSet<QString> seen;
+    for (const auto& item : QJsonDocument::fromJson(clients).array()) {
+        const auto window = item.toObject();
+        // The class the plugin sees when the window opens.
+        auto app = window.value(QStringLiteral("initialClass")).toString();
+        if (app.isEmpty())
+            app = window.value(QStringLiteral("class")).toString();
+        if (app.isEmpty() || seen.contains(app.toLower()))
+            continue;
+        seen.insert(app.toLower());
+        out.append(QVariantMap{{QStringLiteral("app"), app}, {QStringLiteral("title"), window.value(QStringLiteral("title")).toString()}});
+    }
+    return out;
+}
+
+bool SessionController::readApps() {
+    return start(QStringLiteral("apps"), [this] {
+        const auto listed = m_runner->run({QStringLiteral("-j"), QStringLiteral("clients")}, 1500);
+        m_nextOpenApps    = listed.succeeded() ? openApplications(listed.stdOut) : QVariantList{};
+        OpResult result;
+        result.ok   = listed.succeeded();
+        result.code = result.ok ? QStringLiteral("apps_read") : QStringLiteral("apps_unread");
+        return result;
+    });
 }
 
 bool SessionController::save() {
@@ -174,6 +209,7 @@ void SessionController::complete() {
     }
     m_storage     = m_nextStorage;
     m_profileState = m_nextProfileState;
+    m_openApps    = m_nextOpenApps;
     m_canUndo     = m_engine.canUndo();
     m_journalKeys = m_engine.journalKeys();
     m_busy        = false;
@@ -191,6 +227,34 @@ QVariantMap SessionController::validate(const QString& key, const QVariant& valu
         return {{QStringLiteral("ok"), false}, {QStringLiteral("code"), QStringLiteral("not_writable")}};
     const auto v = validateEdit(*def, value);
     return {{QStringLiteral("ok"), v.ok}, {QStringLiteral("code"), v.code}, {QStringLiteral("value"), v.normalized}};
+}
+
+using Hyprspace::AppRules::Placement;
+
+QVariantMap SessionController::appRules(const QString& text) const {
+    const auto   parsed = Hyprspace::AppRules::parse(text.toStdString());
+    QVariantList rules;
+    for (const auto& r : parsed.rules)
+        rules.append(QVariantMap{{QStringLiteral("app"), QString::fromStdString(r.app)},
+                                 {QStringLiteral("placement"), r.placement == Placement::Own    ? QStringLiteral("own")
+                                                               : r.placement == Placement::Here ? QStringLiteral("here")
+                                                                                                : QStringLiteral("group")},
+                                 {QStringLiteral("group"), QString::fromStdString(r.group)}});
+    return {{QStringLiteral("rules"), rules}, {QStringLiteral("clean"), parsed.clean}};
+}
+
+QString SessionController::appRulesText(const QVariantList& rules) const {
+    std::vector<Hyprspace::AppRules::Rule> out;
+    for (const auto& item : rules) {
+        const auto rule      = item.toMap();
+        const auto placement = rule.value(QStringLiteral("placement")).toString();
+        out.push_back({rule.value(QStringLiteral("app")).toString().trimmed().toStdString(),
+                       placement == QLatin1String("own")    ? Placement::Own
+                       : placement == QLatin1String("here") ? Placement::Here
+                                                            : Placement::Group,
+                       rule.value(QStringLiteral("group")).toString().trimmed().toStdString()});
+    }
+    return QString::fromStdString(Hyprspace::AppRules::format(out));
 }
 
 bool SessionController::same(const QString& key, const QVariant& a, const QVariant& b) const {

@@ -22,6 +22,7 @@ src = files(
   'src/RedrawScheduler.cpp',
   'src/Render.cpp',
   'src/SurfaceTracker.cpp',
+  'src/WindowPlacement.cpp',
   'src/main.cpp',
 )
 
@@ -40,3 +41,7 @@ shared_module(meson.project_name(), src,
 edge_scroll_test = executable('edge-scroll-test', 'tests/edge_scroll.cc',
   include_directories: include_directories('src'))
 test('edge scroll', edge_scroll_test)
+
+app_rules_test = executable('app-rules-test', 'tests/app_rules.cc',
+  include_directories: include_directories('src'))
+test('app rules', app_rules_test)

@@ -21,6 +21,19 @@ Com `autoScroll` ativo, a faixa se desloca apenas enquanto houver conteúdo ocul
 
 Com `autoScrollAcceleration` ativo, a velocidade varia entre 20% e 100% de `autoScrollSpeed` conforme a proximidade da borda. Sem aceleração, a velocidade é constante. Definir a largura ou a velocidade como zero desativa os dois comportamentos.
 
+## Janelas em áreas próprias
+
+Com `workspacePerWindow`, cada janela nova abre na próxima área de trabalho livre do mesmo monitor, e a tela acompanha. Se a área atual estiver vazia, a janela fica nela. Regras por app criam exceções: um app pode abrir sempre separado, sempre onde você está ou dividir uma área com um grupo de apps, seja qual for o número dela. As duas opções vêm desligadas. [Opções e exemplos](configuration.md#janelas-e-apps).
+
+Estas janelas ficam onde o Hyprland as coloca:
+
+- Diálogos e outras janelas que pertencem a um app.
+- Com a opção geral, janelas pequenas de tamanho fixo. Para separá-las, crie uma regra para o app.
+- Janelas com área definida pelas suas próprias regras, em uma área especial, fixadas ou abertas como aba de um grupo de janelas.
+- Janelas já abertas. Você continua podendo mover qualquer janela à mão.
+
+Uma janela que abre fora da vista, ou que pede para não receber o foco, é posicionada sem mudar o que você está vendo.
+
 ## Horizon Studio
 
 O [Horizon Studio](studio.md) é um aplicativo opcional para ajustar aparência e comportamento com prévia.

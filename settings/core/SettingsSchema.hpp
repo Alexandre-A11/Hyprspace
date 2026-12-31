@@ -34,9 +34,12 @@ struct SettingDef {
     double   softMin = 0, softMax = 0;
     double   step     = 1;
     int      decimals = 0;
+    // Structured text Studio can validate and edit: "appRules" or empty.
+    QString  format;
 
     bool isNumeric() const { return kind == Kind::Bool || kind == Kind::Int || kind == Kind::Float; }
-    bool sessionWritable() const { return available && isNumeric() && effect == Effect::Session; }
+    bool isAppRules() const { return kind == Kind::String && format == QLatin1String("appRules"); }
+    bool sessionWritable() const { return available && (isNumeric() || isAppRules()) && effect == Effect::Session; }
     // Name of the JSON field hyprctl getoption reports for this kind.
     QString getOptionField() const;
 };

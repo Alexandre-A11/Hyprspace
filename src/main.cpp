@@ -24,6 +24,7 @@
 #include "Globals.hpp"
 #include "Lua.hpp"
 #include "SurfaceTracker.hpp"
+#include "WindowPlacement.hpp"
 
 void* pRenderWindow;
 void* pRenderLayer;
@@ -930,6 +931,8 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE inHandle) {
     HyprlandAPI::addConfigValueV2(pHandle, config.showNewWorkspace);
     HyprlandAPI::addConfigValueV2(pHandle, config.showEmptyWorkspace);
     HyprlandAPI::addConfigValueV2(pHandle, config.showSpecialWorkspace);
+    HyprlandAPI::addConfigValueV2(pHandle, config.workspacePerWindow);
+    HyprlandAPI::addConfigValueV2(pHandle, config.workspaceAppRules);
 
     HyprlandAPI::addConfigValueV2(pHandle, config.disableGestures);
     HyprlandAPI::addConfigValueV2(pHandle, config.reverseSwipe);
@@ -972,6 +975,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE inHandle) {
 
     Hyprspace::SurfaceTracker::initialize();
     registerStructuralRedrawHooks();
+    Hyprspace::WindowPlacement::initialize();
 
     const auto statsCommand =
         HyprlandAPI::registerHyprCtlCommand(
@@ -1070,6 +1074,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE inHandle) {
 
 APICALL EXPORT void PLUGIN_EXIT() {
     g_structuralRedrawHooks.clear();
+    Hyprspace::WindowPlacement::shutdown();
     Hyprspace::SurfaceTracker::shutdown();
 
     if (g_workspaceRenderHook) {

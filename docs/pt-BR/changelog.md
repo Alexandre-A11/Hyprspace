@@ -2,6 +2,11 @@
 
 [English](../en/changelog.md) · [Português (Brasil)](../pt-BR/changelog.md) · [README](../../README.pt-BR.md)
 
+## Ainda não publicado
+
+- Nova opção para abrir cada janela em uma área própria, e regras por app: separado, onde você está ou junto com um grupo de apps. As duas vêm desligadas. [Como funciona](features.md#janelas-em-áreas-próprias).
+- O Horizon Studio tem uma página para elas, com escolha entre os apps abertos.
+
 ## V11
 
 Acrescenta o [Horizon Studio](studio.md), um aplicativo opcional de configuração em português brasileiro e inglês:

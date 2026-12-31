@@ -1,6 +1,7 @@
 // Exercise the actual CLI and Lua syntax without access to a compositor.
 #include "FakeHyprctl.hpp"
 #include "SessionEngine.hpp"
+#include "Values.hpp"
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QTemporaryDir>
@@ -44,6 +45,8 @@ class TransportTest : public QObject {
         const auto v = test.server.state.value(key);
         if (def->kind == Kind::Float)
             lua_pushnumber(L, v.toFloat());
+        else if (def->kind == Kind::String)
+            lua_pushstring(L, v.toString().toUtf8().constData());
         else
             lua_pushinteger(L, v.toLongLong());
         return 1;
@@ -59,6 +62,8 @@ class TransportTest : public QObject {
             const auto key = QString::fromUtf8(lua_tostring(L, -2));
             if (test.rejectOpacity && key == "panelOpacity")
                 test.rejected = true;
+            else if (lua_type(L, -1) == LUA_TSTRING)
+                test.server.state[key] = QString::fromUtf8(lua_tostring(L, -1));
             else if (lua_isinteger(L, -1))
                 test.server.state[key] = qlonglong(lua_tointeger(L, -1));
             else
@@ -143,7 +148,7 @@ class TransportTest : public QObject {
 
     void roundTripAndConflict() {
         auto baseline = run([&] { return engine.refresh(); });
-        QCOMPARE(baseline.values.size(), 106);
+        QCOMPARE(baseline.values.size(), 108);
         auto applied = run([&] { return engine.apply({{"panelHeight", 311}, {"panelOpacity", 0.91}}, baseline.values); });
         QVERIFY2(applied.ok, qPrintable(applied.detail + applied.code));
         QCOMPARE(server.state["panelHeight"].toInt(), 311);
@@ -178,12 +183,12 @@ class TransportTest : public QObject {
         for (const auto& def : schema.entries()) {
             if (!def.sessionWritable())
                 continue;
-            edits.insert(def.key, baseline.values.value(def.key).toDouble() == def.min ? def.max : def.min);
+            edits.insert(def.key, edgeValue(def, sameValue(def, baseline.values.value(def.key), edgeValue(def, false))));
         }
-        QCOMPARE(edits.size(), 76);
+        QCOMPARE(edits.size(), 78);
         const auto result = run([&] { return engine.apply(edits, baseline.values); });
         QVERIFY2(result.ok, qPrintable(result.code + result.key + result.detail));
-        QCOMPARE(result.changed.size(), 76);
+        QCOMPARE(result.changed.size(), 78);
         QVERIFY(run([&] { return engine.undo(); }).ok);
         QCOMPARE(run([&] { return engine.refresh(); }).values, baseline.values);
         QCOMPARE(writes, 2);

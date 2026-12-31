@@ -1,4 +1,5 @@
 #include "OverrideStore.hpp"
+#include "Values.hpp"
 
 #include <QDir>
 #include <QFile>
@@ -77,14 +78,14 @@ class StoreTest : public QObject {
             QVariantMap values;
             for (const auto& d : schema.entries())
                 if (d.sessionWritable())
-                    values[d.key] = upper ? d.max : d.min;
-            QCOMPARE(values.size(), 76);
+                    values[d.key] = d.isAppRules() ? QVariant(upper ? "firefox=own;Minecraft%201.21=group:Chat" : "") : QVariant(upper ? d.max : d.min);
+            QCOMPARE(values.size(), 78);
             QVERIFY(save(values).ok);
             const auto loaded = store->load();
             QCOMPARE(loaded.state, "loaded");
-            QCOMPARE(loaded.values.size(), 76);
+            QCOMPARE(loaded.values.size(), 78);
             for (const auto& [key, value] : values.asKeyValueRange())
-                QCOMPARE(loaded.values[key].toDouble(), value.toDouble());
+                QVERIFY2(sameValue(*schema.find(key), loaded.values[key], value), qPrintable(key));
         }
     }
 
@@ -96,6 +97,7 @@ class StoreTest : public QObject {
         QTest::newRow("injection") << "a = 1}}}) os.exit() --" << QVariant(1) << "unknown_key";
         QTest::newRow("theme color") << "panelColor" << QVariant(1) << "not_writable";
         QTest::newRow("string") << "exitKey" << QVariant("x") << "not_writable";
+        QTest::newRow("rules") << "workspaceAppRules" << QVariant("x=nowhere") << "invalid_rules";
         QTest::newRow("range") << "panelOpacity" << QVariant(5.0) << "out_of_range";
         QTest::newRow("text") << "panelHeight" << QVariant("310") << "invalid_type";
     }

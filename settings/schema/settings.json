@@ -2057,6 +2057,51 @@
    "keywords": "scratchpad"
   },
   {
+   "key": "workspacePerWindow",
+   "kind": "Bool",
+   "default": 0,
+   "category": 8,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "min": 0,
+   "max": 1,
+   "softMin": 0,
+   "softMax": 1,
+   "step": 1,
+   "decimals": 0,
+   "group": "placement",
+   "name": {
+    "en": "Open every window in its own workspace",
+    "pt": "Abrir cada janela em uma área própria"
+   },
+   "help": {
+    "en": "New windows go to the next free workspace of the same monitor. Dialogs stay with their app.",
+    "pt": "Janelas novas vão para a próxima área livre do mesmo monitor. Diálogos ficam com o app."
+   },
+   "keywords": "workspace per window separate new screen tela janela separada dividir split auto"
+  },
+  {
+   "key": "workspaceAppRules",
+   "kind": "String",
+   "default": "",
+   "format": "appRules",
+   "category": 8,
+   "advanced": false,
+   "available": true,
+   "effect": "session",
+   "group": "placement",
+   "name": {
+    "en": "Rules per app",
+    "pt": "Regras por app"
+   },
+   "help": {
+    "en": "Choose where each app opens. A rule applies even when the option above is off.",
+    "pt": "Escolha onde cada app abre. A regra vale mesmo com a opção acima desligada."
+   },
+   "keywords": "application aplicativo exception exceção group grupo together junto workspace"
+  },
+  {
    "key": "disableGestures",
    "kind": "Bool",
    "default": 1,

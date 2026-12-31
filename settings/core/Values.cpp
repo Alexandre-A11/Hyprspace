@@ -1,10 +1,13 @@
 #include "Values.hpp"
 
+#include "../../src/AppRules.hpp"
+
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QRegularExpression>
 
 #include <cmath>
+#include <cstring>
 
 namespace Horizon {
 
@@ -28,7 +31,21 @@ static std::optional<double> toNumber(const QVariant& value) {
     }
 }
 
+// Edits are stored in canonical form. A restored value keeps the user's own spelling.
+static Validation checkRules(const QVariant& value, bool enforceLimits) {
+    if (value.typeId() != QMetaType::QString)
+        return {false, QStringLiteral("invalid_rules"), {}};
+    if (!enforceLimits)
+        return {true, {}, value};
+    const auto parsed = Hyprspace::AppRules::parse(value.toString().toStdString());
+    if (!parsed.clean)
+        return {false, QStringLiteral("invalid_rules"), {}};
+    return {true, {}, QString::fromStdString(Hyprspace::AppRules::format(parsed.rules))};
+}
+
 static Validation check(const SettingDef& def, const QVariant& value, bool enforceLimits) {
+    if (def.isAppRules())
+        return checkRules(value, enforceLimits);
     if (!def.isNumeric())
         return {false, QStringLiteral("not_writable"), {}};
     if (!value.isValid() || value.isNull())
@@ -85,6 +102,16 @@ std::optional<QString> luaLiteral(const SettingDef& def, const QVariant& normali
         if (s.endsWith(QLatin1Char('.')))
             s.append(QLatin1Char('0')); // keep it a Lua float literal
         return s;
+    }
+    if (def.isAppRules()) {
+        if (normalized.typeId() != QMetaType::QString)
+            return std::nullopt;
+        QString s(QLatin1Char('"'));
+        for (const char c : normalized.toString().toUtf8()) {
+            const bool plain = (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c && std::strchr("._%=:;-", c));
+            s += plain ? QString(QLatin1Char(c)) : QStringLiteral("\\%1").arg(static_cast<uchar>(c), 3, 10, QLatin1Char('0'));
+        }
+        return s + QLatin1Char('"');
     }
     return std::nullopt;
 }

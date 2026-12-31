@@ -199,6 +199,8 @@ struct SConfig {
     SP<Config::Values::CIntValue> showNewWorkspace;
     SP<Config::Values::CIntValue> showEmptyWorkspace;
     SP<Config::Values::CIntValue> showSpecialWorkspace;
+    SP<Config::Values::CIntValue> workspacePerWindow;
+    SP<Config::Values::CStringValue> workspaceAppRules;
 
     SP<Config::Values::CIntValue> disableGestures;
     SP<Config::Values::CIntValue> reverseSwipe;
@@ -319,6 +321,8 @@ inline SConfig config = {
     .showNewWorkspace = makeShared<Config::Values::CIntValue>("plugin:overview:showNewWorkspace", "description", 1, layoutRefresh()),
     .showEmptyWorkspace = makeShared<Config::Values::CIntValue>("plugin:overview:showEmptyWorkspace", "description", 1, layoutRefresh()),
     .showSpecialWorkspace = makeShared<Config::Values::CIntValue>("plugin:overview:showSpecialWorkspace", "description", 0, layoutRefresh()),
+    .workspacePerWindow = makeShared<Config::Values::CIntValue>("plugin:overview:workspacePerWindow", "Open every window in its own workspace", 0),
+    .workspaceAppRules = makeShared<Config::Values::CStringValue>("plugin:overview:workspaceAppRules", "Where windows of each app open", ""),
 
     .disableGestures = makeShared<Config::Values::CIntValue>("plugin:overview:disableGestures", "description", 1),
     .reverseSwipe = makeShared<Config::Values::CIntValue>("plugin:overview:reverseSwipe", "description", 0),

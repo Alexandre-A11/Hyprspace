@@ -31,7 +31,8 @@ Rectangle {
     readonly property var savedValues: storage.values || ({})
     readonly property bool integrated: storage.integrated === true
     readonly property string query: search.text.trim()
-    readonly property bool storagePage: page === 8 && query === "" && !reviewing
+    readonly property bool storagePage: page === 9 && query === "" && !reviewing
+    readonly property bool rulesPage: page === 8 && query === "" && !reviewing
     property size monitor: Qt.size(Screen.width, Screen.height) // where this window is, from Qt
     readonly property bool narrow: width < 1010
     readonly property int margin: narrow ? 16 : 28
@@ -48,9 +49,10 @@ Rectangle {
     readonly property int pendingCount: Object.keys(draft).length
     readonly property int unreadCount: controller.loaded ? catalog.filter(e => !hasLive(e.key)).length : 0
     readonly property var pages: pt
-        ? ["Visão geral", "Aparência", "Layout", "Áreas de trabalho", "Animações", "Interações", "Monitores", "Desempenho", "Perfis e backups"]
-        : ["Overview", "Appearance", "Layout", "Workspaces", "Animations", "Interactions", "Monitors", "Performance", "Profiles & backups"]
-    readonly property var glyphs: ["overview", "appearance", "layout", "workspaces", "animations", "interactions", "monitors", "performance", "storage"]
+        ? ["Visão geral", "Aparência", "Layout", "Áreas de trabalho", "Animações", "Interações", "Monitores", "Desempenho", "Janelas e apps", "Perfis e backups"]
+        : ["Overview", "Appearance", "Layout", "Workspaces", "Animations", "Interactions", "Monitors", "Performance", "Windows & apps", "Profiles & backups"]
+    readonly property var pageOrder: [0, 1, 2, 3, 8, 4, 5, 6, 7, 9] // as listed in the sidebar
+    readonly property var glyphs: ["overview", "appearance", "layout", "workspaces", "animations", "interactions", "monitors", "performance", "windows", "storage"]
     readonly property var filtered: {
         if (reviewing)
             return Strings.sorted(catalog.filter(e => draft[e.key] !== undefined))
@@ -126,7 +128,7 @@ Rectangle {
         const now = Window.activeFocusItem
         if (busy || !Window.window || (now && now.visible && now.enabled && now !== Window.window.contentItem))
             return
-        const next = [back, undo, pageButtons.itemAt(page)].find(b => b && b.visible && b.enabled)
+        const next = [back, undo, pageButtons.itemAt(pageOrder.indexOf(page))].find(b => b && b.visible && b.enabled)
         if (next)
             next.forceActiveFocus(byKeyboard ? Qt.TabFocusReason : Qt.OtherFocusReason)
     }
@@ -205,6 +207,8 @@ Rectangle {
     Connections {
         target: studioRoot.controller
         function onFinished(operation, result) {
+            if (operation === "apps")
+                return // touches no setting; the rules page shows a failure
             studioRoot.operationErrors = ({})
             if (operation === "apply" && result.ok)
                 studioRoot.draft = ({})
@@ -250,18 +254,17 @@ Rectangle {
                 }
                 Repeater {
                     id: pageButtons
-                    model: studioRoot.pages
+                    model: studioRoot.pageOrder
                     delegate: HButton {
-                        required property int index
-                        required property string modelData
-                        objectName: "page:" + index
+                        required property int modelData
+                        objectName: "page:" + modelData
                         Layout.fillWidth: true
                         alignLeft: true
                         quiet: true
-                        glyph: studioRoot.glyphs[index]
-                        text: modelData
-                        marked: studioRoot.page === index && studioRoot.query === "" && !studioRoot.reviewing
-                        onClicked: studioRoot.go(index)
+                        glyph: studioRoot.glyphs[modelData]
+                        text: studioRoot.pages[modelData]
+                        marked: studioRoot.page === modelData && studioRoot.query === "" && !studioRoot.reviewing
+                        onClicked: studioRoot.go(modelData)
                     }
                 }
                 Item { Layout.fillHeight: true }
@@ -398,7 +401,7 @@ Rectangle {
             PreviewStrip {
                 id: preview
                 objectName: "preview"
-                visible: !studioRoot.reviewing && !studioRoot.storagePage
+                visible: !studioRoot.reviewing && !studioRoot.storagePage && !studioRoot.rulesPage // windows opening are not in it
                 studio: studioRoot
                 Layout.fillWidth: true
                 Layout.leftMargin: studioRoot.margin
@@ -460,6 +463,12 @@ Rectangle {
                             }
                             SettingRow { entry: slot.modelData; studio: studioRoot; reviewing: studioRoot.reviewing }
                         }
+                    }
+                    AppRulesSection {
+                        objectName: "appRules"
+                        visible: studioRoot.rulesPage
+                        studio: studioRoot
+                        Layout.fillWidth: true
                     }
                     HButton {
                         visible: studioRoot.hiddenCount > 0
@@ -564,7 +573,7 @@ Rectangle {
                     visible: studioRoot.controller.canUndo && studioRoot.pendingCount === 0 && !studioRoot.integrated && !studioRoot.storagePage
                     primary: true
                     text: studioRoot.t("Ativar salvamento", "Enable saving")
-                    onClicked: studioRoot.go(8)
+                    onClicked: studioRoot.go(9)
                 }
             }
         }

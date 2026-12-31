@@ -14,7 +14,7 @@ namespace Horizon {
 struct Validation {
     bool     ok = false;
     QString  code;       // stable error code when !ok
-    QVariant normalized; // qlonglong for Bool/Int, double for Float
+    QVariant normalized; // qlonglong for Bool/Int, double for Float, QString for rules
 };
 
 // Validates a value typed by the user against type and edit limits.
@@ -23,7 +23,8 @@ Validation validateEdit(const SettingDef& def, const QVariant& value);
 // so originals outside the editor range can always be restored.
 Validation validateRestore(const SettingDef& def, const QVariant& value);
 
-// Lua literal for a normalized numeric value; nullopt for unsupported kinds.
+// Lua literal for a normalized value; nullopt for unsupported kinds. Text is written in
+// plain ASCII with every other byte escaped, so no value can end the literal.
 std::optional<QString> luaLiteral(const SettingDef& def, const QVariant& normalized);
 
 // Builds `hl.config({plugin = {overview = {k = v, ...}}})`. Keys must come from the

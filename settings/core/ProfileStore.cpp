@@ -103,7 +103,7 @@ Profile ProfileStore::parse(const QByteArray& bytes) const {
         QString     code;
         if (!def)
             code = QStringLiteral("unknown_key");
-        else if (!def->sessionWritable())
+        else if (!def->sessionWritable() || !def->isNumeric())
             code = QStringLiteral("not_writable");
         else if (!it.value().isDouble())
             code = QStringLiteral("invalid_type");
@@ -171,7 +171,7 @@ QList<ProfileCopy> ProfileStore::copies() const {
 QVariantMap ProfileStore::capture(const QVariantMap& live, QStringList* leftOut) const {
     QVariantMap out;
     for (const auto& def : m_schema.entries()) {
-        if (!def.sessionWritable())
+        if (!def.sessionWritable() || !def.isNumeric()) // text never enters a profile
             continue;
         const auto valid = validateEdit(def, live.value(def.key));
         if (valid.ok)

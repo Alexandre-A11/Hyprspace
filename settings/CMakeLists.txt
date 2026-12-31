@@ -49,6 +49,7 @@ qt_add_qml_module(horizon_ui
         qml/SettingRow.qml
         qml/StoragePanel.qml
         qml/ProfileSection.qml
+        qml/AppRulesSection.qml
         qml/HField.qml
         qml/NumberField.qml
         qml/Strings.js

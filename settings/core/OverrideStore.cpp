@@ -27,7 +27,7 @@ QByteArray OverrideStore::serialize(const QVariantMap& values) const {
 
 StoredOverrides OverrideStore::parse(const QByteArray& bytes) const {
     static const QRegularExpression version(QStringLiteral("^([0-9]+)\n"));
-    static const QRegularExpression assignment(QStringLiteral("^\t([A-Za-z][A-Za-z0-9]*) = (-?[0-9]+(?:\\.[0-9]+)?),$"));
+    static const QRegularExpression assignment(QStringLiteral("^\t([A-Za-z][A-Za-z0-9]*) = (?:(-?[0-9]+(?:\\.[0-9]+)?)|\"([A-Za-z0-9._%=:;-]*)\"),$"));
 
     StoredOverrides out{QStringLiteral("unrecognized"), {}, revisionOf(bytes)};
     if (!bytes.startsWith(HEADER))
@@ -46,7 +46,8 @@ StoredOverrides OverrideStore::parse(const QByteArray& bytes) const {
     for (const auto& line : body.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
         const auto  match = assignment.match(line);
         const auto* def   = match.hasMatch() ? m_schema.find(match.captured(1)) : nullptr;
-        const auto  valid = def && def->sessionWritable() ? validateRestore(*def, match.captured(2).toDouble()) : Validation{};
+        const auto  value = match.hasCaptured(3) ? QVariant(match.captured(3)) : QVariant(match.captured(2).toDouble());
+        const auto  valid = def && def->sessionWritable() ? validateRestore(*def, value) : Validation{};
         if (!valid.ok)
             return out;
         values.insert(def->key, valid.normalized);

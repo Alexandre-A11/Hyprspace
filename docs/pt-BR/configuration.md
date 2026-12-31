@@ -2,7 +2,7 @@
 
 [English](../en/configuration.md) · [Português (Brasil)](../pt-BR/configuration.md) · [README](../../README.pt-BR.md)
 
-As opções pertencem a `plugin.overview`. Todas podem ser definidas na configuração Lua do Hyprland. O [Horizon Studio](studio.md) edita 76 delas com prévia.
+As opções pertencem a `plugin.overview`. Todas podem ser definidas na configuração Lua do Hyprland. O [Horizon Studio](studio.md) edita 78 delas com prévia.
 
 ```lua
 hl.config({plugin = {overview = {
@@ -86,6 +86,28 @@ end)
 | `showNewWorkspace` | Bool | `1` | 0 / 1 | **Acrescentar uma área livre.** Soma uma área vazia no final, além das que o Hyprland já mantém. Se você já vê uma livre, deixe desativado. |
 | `showEmptyWorkspace` | Bool | `1` | 0 / 1 | **Mostrar áreas vazias.** Preenche os números que faltam com áreas vazias. |
 | `showSpecialWorkspace` | Bool | `0` | 0 / 1 | **Mostrar a área especial.** Inclui a área especial do Hyprland. |
+
+### Janelas e apps
+
+| Opção | Tipo | Padrão | Faixa | Descrição |
+|---|---|---|---|---|
+| `workspacePerWindow` | Bool | `0` | 0 / 1 | **Abrir cada janela em uma área própria.** Janelas novas vão para a próxima área livre do mesmo monitor. Diálogos ficam com o app. |
+| `workspaceAppRules` | String | `""` | Regras | **Regras por app.** Escolha onde cada app abre. A regra vale mesmo com a opção acima desligada. |
+
+```lua
+hl.config({ plugin = { overview = {
+	workspacePerWindow = 1,
+	workspaceAppRules = "org.gnome.Calculator=here;discord=group:Conversa;Spotify=group:Conversa",
+} } })
+```
+
+As regras são separadas por `;`. Cada uma tem a classe da janela, `=` e um destes destinos:
+
+- `own`: cada janela abre em uma área livre.
+- `here`: abre na área em que você está, sem se separar.
+- `group:Nome`: abre na área em que já está um app do mesmo grupo, em qualquer monitor. O primeiro abre em uma área livre.
+
+`hyprctl clients` mostra a classe de cada janela aberta; maiúsculas e minúsculas são iguais. Dentro de um nome, escreva `;`, `=` e `%` como `%3B`, `%3D` e `%25`. Uma regra que não for entendida é ignorada. [O que estas opções não alteram](features.md#janelas-em-áreas-próprias).
 
 ### Animações
 

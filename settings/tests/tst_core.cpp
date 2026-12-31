@@ -21,11 +21,11 @@ class CoreTest : public QObject {
 
   private slots:
     void builtinSchemaShape() {
-        QCOMPARE(schema.entries().size(), 106);
+        QCOMPARE(schema.entries().size(), 108);
         int writable = 0;
         for (const auto& d : schema.entries())
             writable += d.sessionWritable();
-        QCOMPARE(writable, 76);
+        QCOMPARE(writable, 78);
         for (const char* key : {"animationScrollSpeed", "animationDragSpeed", "animationScrollBezier", "animationDragBezier"})
             QCOMPARE(def(key).effect, Effect::Reload);
         for (const char* key : {"affectStrut", "overrideGaps", "gapsIn", "gapsOut", "reservedArea"})
@@ -34,6 +34,7 @@ class CoreTest : public QObject {
         QVERIFY(!def("adaptiveHeight").sessionWritable());
         QVERIFY(!def("panelColor").sessionWritable());       // colors deferred to B2
         QVERIFY(!def("exitKey").sessionWritable());          // strings deferred to B2
+        QVERIFY(def("workspaceAppRules").sessionWritable()); // structured text
         QVERIFY(def("panelHeight").sessionWritable());
         QVERIFY(def("workspaceDragSourceOpacity").sessionWritable());
         QVERIFY(def("disableGestures").sessionWritable());
@@ -130,6 +131,9 @@ class CoreTest : public QObject {
         QTest::newRow("limits") << QByteArray("{\"schemaVersion\":1,\"entries\":[" + limits + "]}");
         QByteArray kind = ok;
         kind.replace("\"kind\":\"Int\"", "\"kind\":\"Number\"");
+        QByteArray format = ok;
+        format.replace("\"min\":0", "\"format\":\"appRules\",\"min\":0");
+        QTest::newRow("format") << QByteArray("{\"schemaVersion\":1,\"entries\":[" + format + "]}");
         QTest::newRow("kind") << QByteArray("{\"schemaVersion\":1,\"entries\":[" + kind + "]}");
     }
     void rejectsInvalidSchemas() {
@@ -160,6 +164,16 @@ class CoreTest : public QObject {
         QTest::newRow("float inf") << "panelOpacity" << QVariant(INFINITY) << "not_finite" << QVariant();
         QTest::newRow("string rejected") << "panelOpacity" << QVariant(QStringLiteral("0.5")) << "invalid_type" << QVariant();
         QTest::newRow("null rejected") << "panelOpacity" << QVariant() << "invalid_type" << QVariant();
+        const auto rules = [](const char* name, const QString& input, const char* code, const QString& normalized) {
+            QTest::newRow(name) << "workspaceAppRules" << QVariant(input) << code << (*code ? QVariant() : QVariant(normalized));
+        };
+        rules("no rules", "", "", "");
+        rules("rules", "firefox=own;mpv=here;discord=group:Chat", "", "firefox=own;mpv=here;discord=group:Chat");
+        rules("rules by hand", " Minecraft 1.21 = group: Diversão ;", "", "Minecraft%201.21=group:Divers%C3%A3o");
+        rules("rules injection", "x\"}}}) os.exit() --=own", "", "x%22%7D%7D%7D%29%20os.exit%28%29%20--=own");
+        rules("rules broken", "firefox=own;mpv=sideways", "invalid_rules", "");
+        rules("rules repeated", "firefox=own;Firefox=here", "invalid_rules", "");
+        QTest::newRow("rules number") << "workspaceAppRules" << QVariant(1) << "invalid_rules" << QVariant();
         QTest::newRow("color not writable") << "panelColor" << QVariant(1) << "not_writable" << QVariant();
     }
     void validateEdit() {
@@ -211,6 +225,12 @@ class CoreTest : public QObject {
         QCOMPARE(*luaLiteral(def("panelOpacity"), 0.123457), "0.123457");
         QVERIFY(!luaLiteral(def("panelHeight"), 320.0));        // must be normalized first
         QVERIFY(!luaLiteral(def("panelColor"), qlonglong(1))); // unsupported kind
+        QVERIFY(!luaLiteral(def("exitKey"), QStringLiteral("x")));
+        QVERIFY(!luaLiteral(def("workspaceAppRules"), qlonglong(1)));
+        QCOMPARE(*luaLiteral(def("workspaceAppRules"), QStringLiteral("a.b=own;c=group:D%20E")), "\"a.b=own;c=group:D%20E\"");
+        // Hand-written text being restored may hold anything; nothing can end the literal.
+        QCOMPARE(*luaLiteral(def("workspaceAppRules"), QStringLiteral("a\"\\\n1é")), "\"a\\034\\092\\0101\\195\\169\"");
+        QCOMPARE(validateRestore(def("workspaceAppRules"), QStringLiteral(" x = own")).normalized.toString(), " x = own");
     }
 
     void configExpressionIsStrict() {

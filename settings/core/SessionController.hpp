@@ -27,6 +27,8 @@ class SessionController : public QObject {
     Q_PROPERTY(QVariantMap storage READ storage NOTIFY stateChanged)
     // {items: [{id, name, state, values}], copies: [{ref, name, time, count}]}
     Q_PROPERTY(QVariantMap profiles READ profiles NOTIFY stateChanged)
+    // Applications with an open window, as of the last readApps(): [{app, title}]
+    Q_PROPERTY(QVariantList openApps READ openApps NOTIFY stateChanged)
 
   public:
     SessionController(const SettingsSchema& schema, std::unique_ptr<ICommandRunner> runner, QObject* parent = nullptr);
@@ -44,11 +46,13 @@ class SessionController : public QObject {
     QStringList  journalKeys() const { return m_journalKeys; }
     QVariantMap  storage() const { return m_storage; }
     QVariantMap  profiles() const { return m_profileState; }
+    QVariantList openApps() const { return m_openApps; }
 
     // Each returns false (and emits nothing) when an operation is already running.
     Q_INVOKABLE bool refresh();
     Q_INVOKABLE bool apply(const QVariantMap& draft);
     Q_INVOKABLE bool undo();
+    Q_INVOKABLE bool readApps(); // only lists windows
     // Durable operations; also false when storage is not enabled.
     Q_INVOKABLE bool save();
     Q_INVOKABLE bool removeSaved(const QString& key);
@@ -67,6 +71,11 @@ class SessionController : public QObject {
     // Single validation source for the UI: {ok, code, value}.
     Q_INVOKABLE QVariantMap validate(const QString& key, const QVariant& value) const;
     Q_INVOKABLE bool        same(const QString& key, const QVariant& a, const QVariant& b) const;
+
+    // Per-app rules as [{app, placement: own|here|group, group}], from and to their text.
+    // `clean` is false when hand-written text holds something Studio would drop.
+    Q_INVOKABLE QVariantMap appRules(const QString& text) const;
+    Q_INVOKABLE QString     appRulesText(const QVariantList& rules) const;
 
     // Blocks until the running operation, if any, has finished (tests and shutdown).
     void waitForIdle();
@@ -102,6 +111,8 @@ class SessionController : public QObject {
     QVariantMap                     m_nextStorage; // written by the worker, read once it finished
     QVariantMap                     m_profileState;
     QVariantMap                     m_nextProfileState; // like m_nextStorage
+    QVariantList                    m_openApps;
+    QVariantList                    m_nextOpenApps; // like m_nextStorage
 };
 
 } // namespace Horizon

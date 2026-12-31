@@ -70,6 +70,7 @@ var messages = {
     profile_busy: ["Outra janela do Studio está gravando um perfil. Tente de novo.", "Another Studio window is writing a profile. Try again."],
     profile_verify_failed: ["O perfil gravado não corresponde ao esperado. Recupere uma versão anterior.", "The written profile does not match what was expected. Recover an earlier version."],
     profile_export_failed: ["Não foi possível gravar na pasta Documentos", "Could not write to the Documents folder"],
+    invalid_rules: ["As regras têm um app ou grupo que não pode ser usado", "The rules have an app or group that cannot be used"],
     write_failed: ["Não foi possível gravar o arquivo. O anterior foi mantido.", "Could not write the file. The previous one was kept."]
 }
 
@@ -107,6 +108,7 @@ var groups = {
     thumbs: ["Miniaturas", "Thumbnails"],
     borders: ["Bordas", "Borders"],
     labels: ["Rótulos", "Labels"],
+    placement: ["Onde as janelas abrem", "Where windows open"],
     shown: ["O que aparece", "What is shown"],
     opening: ["Abrir e fechar", "Opening and closing"],
     changes: ["Mudanças nas áreas", "Workspace changes"],
@@ -125,6 +127,41 @@ var groups = {
 // Settings most people look for first.
 var essentials = ["panelHeight", "onBottom", "workspaceWindowOpacity", "panelOpacity", "workspaceRounding",
                   "workspaceGap", "workspaceLabelMode", "showNewWorkspace", "overrideAnimSpeed", "disableBlur"]
+
+// Where the windows of an app open.
+var placements = [
+    { value: "own", pt: "Área própria", en: "Own workspace" },
+    { value: "here", pt: "Onde estou", en: "Where I am" },
+    { value: "group", pt: "Com um grupo", en: "With a group" }
+]
+
+// Same comparison as the plugin: ASCII letters only.
+function sameApp(a, b) {
+    function lower(s) { return s.replace(/[A-Z]/g, function(c) { return c.toLowerCase() }) }
+    return lower(a) === lower(b)
+}
+
+// A readable name for a window class such as "org.gnome.Calculator".
+function appName(app) {
+    var parts = app.split(".")
+    var name = app
+    if (parts.length > 2 && parts.every(function(p) { return /^[\w-]+$/.test(p) })) {
+        name = parts[parts.length - 1]
+        if (/^(desktop|app|client)$/i.test(name))
+            name = parts[parts.length - 2]
+    }
+    name = name.replace(/[-_]+/g, " ").trim() || app
+    return name.charAt(0).toUpperCase() + name.slice(1)
+}
+
+function sentence(text) { return text.charAt(0).toLowerCase() + text.slice(1) }
+
+function rulesText(rules, pt) {
+    return rules.map(function(r) {
+        return appName(r.app) + ": " + (r.placement === "group" ? (pt ? "grupo " : "group ") + r.group
+                                        : sentence(pick(placements.find(function(p) { return p.value === r.placement }), pt)))
+    }).join("; ")
+}
 
 function pick(pair, pt) { return pt ? pair.pt : pair.en }
 function plain(text) { return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") }
@@ -154,6 +191,10 @@ function valueText(entry, value, pt) {
     if (entry.kind === "Color") {
         var color = colorText(value)
         return color.length === 9 && color.slice(0, 3) === "#00" ? (pt ? "Transparente" : "Transparent") : color
+    }
+    if (entry.format === "appRules") {
+        var count = String(value).split(";").filter(function(item) { return item.trim() !== "" }).length
+        return count === 0 ? (pt ? "Nenhuma regra" : "No rules") : count + " " + (count === 1 ? (pt ? "regra" : "rule") : (pt ? "regras" : "rules"))
     }
     if (entry.kind === "String")
         return value === "" ? (pt ? "Vazio" : "Empty") : String(value)

@@ -98,6 +98,9 @@ SettingsSchema SettingsSchema::fromJson(const QByteArray& json, QString* error) 
             if (o.contains(QLatin1String(field)))
                 d.text.insert(QLatin1String(field), o.value(QLatin1String(field)).toVariant());
         d.available    = o.value(QStringLiteral("available")).toBool(true);
+        d.format       = o.value(QStringLiteral("format")).toString();
+        if (!d.format.isEmpty() && !d.isAppRules())
+            return fail(QStringLiteral("invalid format for '%1'").arg(d.key));
         if (d.isNumeric()) {
             for (const char* field : {"min", "max", "softMin", "softMax", "step", "decimals"})
                 if (!o.value(QLatin1String(field)).isDouble())
@@ -159,6 +162,7 @@ QVariantList SettingsSchema::toVariantList() const {
             {QStringLiteral("available"), d.available},
             {QStringLiteral("effect"), effectName(d.effect)},
             {QStringLiteral("sessionWritable"), d.sessionWritable()},
+            {QStringLiteral("format"), d.format},
         };
         if (d.isNumeric()) {
             m.insert(QStringLiteral("min"), d.min);

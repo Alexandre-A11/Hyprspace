@@ -79,7 +79,7 @@ class ProfilesTest : public QObject {
         for (const bool upper : {false, true}) {
             QVariantMap live;
             for (const auto& d : schema.entries())
-                if (d.sessionWritable())
+                if (d.sessionWritable() && d.isNumeric())
                     live[d.key] = upper ? d.max : d.min;
             QStringList left;
             const auto  values = store->capture(live, &left);
@@ -104,7 +104,7 @@ class ProfilesTest : public QObject {
         left.sort();
         QCOMPARE(left, (QStringList{"panelHeight", "panelOpacity"}));
         for (auto it = values.cbegin(); it != values.cend(); ++it)
-            QVERIFY(schema.find(it.key())->sessionWritable()); // no colors or text
+            QVERIFY(schema.find(it.key())->sessionWritable() && schema.find(it.key())->isNumeric()); // no colors or text
     }
 
     void refusesBadNames_data() {

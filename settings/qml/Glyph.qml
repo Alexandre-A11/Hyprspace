@@ -11,6 +11,7 @@ Item {
         appearance: "M12 3a9 9 0 1 0 0 18a2 2 0 0 0 1.6-3.2a2 2 0 0 1 1.6-3.2H18a3 3 0 0 0 3-3C21 6.800 17 3 12 3z M8 10.500v.01 M12 7.500v.01 M16 10v.01",
         layout: "M3 5h18v14H3z M6 8h3v4H6z M10.500 8h3v4h-3z M15 8h3v4h-3z",
         workspaces: "M3 7h11v10H3z M17 8.500v7 M20.500 10v4",
+        windows: "M3 4h11v9H3z M3 7h11 M10 16v4h11v-9h-4",
         animations: "M4 17C9 17 9 7 20 7 M16 3.500L20 7l-4 3.500",
         interactions: "M6 3l12 9l-5.500 1l3 6l-2.500 1.200l-3-6L6 18z",
         monitors: "M3 4h18v12H3z M9 20h6 M12 16v4",

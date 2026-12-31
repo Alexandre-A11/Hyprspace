@@ -30,7 +30,11 @@ ColumnLayout {
         errorCode = studio.edit(key, value)
         return errorCode === ""
     }
-    function shown(v) { return Strings.valueText(entry, v, pt) }
+    function shown(v) {
+        // The review spells the rules out.
+        const rules = reviewing && entry.format === "appRules" && v !== undefined ? studio.controller.appRules(v).rules : []
+        return rules.length > 0 ? Strings.rulesText(rules, pt) : Strings.valueText(entry, v, pt)
+    }
 
     spacing: 0
     Layout.fillWidth: true
@@ -162,6 +166,13 @@ ColumnLayout {
                         onClicked: row.submit(modelData.value)
                     }
                 }
+            }
+
+            HButton {
+                objectName: "rules:" + row.key
+                visible: !row.reviewing && row.entry.format === "appRules" && !row.studio.rulesPage
+                text: row.studio.t("Editar regras", "Edit rules")
+                onClicked: row.studio.go(8)
             }
 
             HSwitch {

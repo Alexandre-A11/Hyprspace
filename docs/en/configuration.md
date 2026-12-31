@@ -2,7 +2,7 @@
 
 [English](../en/configuration.md) · [Português (Brasil)](../pt-BR/configuration.md) · [README](../../README.md)
 
-Options belong to `plugin.overview`. Every option can be set in the Hyprland Lua configuration. [Horizon Studio](studio.md) edits 76 of them with a preview.
+Options belong to `plugin.overview`. Every option can be set in the Hyprland Lua configuration. [Horizon Studio](studio.md) edits 78 of them with a preview.
 
 ```lua
 hl.config({plugin = {overview = {
@@ -86,6 +86,28 @@ end)
 | `showNewWorkspace` | Bool | `1` | 0 / 1 | **Add a free workspace.** Adds an empty workspace at the end, besides those Hyprland already keeps. If you already see a free one, leave this off. |
 | `showEmptyWorkspace` | Bool | `1` | 0 / 1 | **Show empty workspaces.** Fills the gaps in the numbering with empty workspaces. |
 | `showSpecialWorkspace` | Bool | `0` | 0 / 1 | **Show the special workspace.** Includes Hyprland's special workspace. |
+
+### Windows and apps
+
+| Option | Type | Default | Range | Description |
+|---|---|---|---|---|
+| `workspacePerWindow` | Bool | `0` | 0 / 1 | **Open every window in its own workspace.** New windows go to the next free workspace of the same monitor. Dialogs stay with their app. |
+| `workspaceAppRules` | String | `""` | Rules | **Rules per app.** Choose where each app opens. A rule applies even when the option above is off. |
+
+```lua
+hl.config({ plugin = { overview = {
+	workspacePerWindow = 1,
+	workspaceAppRules = "org.gnome.Calculator=here;discord=group:Chat;Spotify=group:Chat",
+} } })
+```
+
+Rules are separated by `;`. Each one is a window class, `=` and one of:
+
+- `own`: each window opens in a free workspace.
+- `here`: opens in the workspace you are in, without being separated.
+- `group:Name`: opens in the workspace where an app of that group already is, on any monitor. The first one opens in a free workspace.
+
+`hyprctl clients` shows the class of each open window; upper and lower case are the same. Write `;`, `=` and `%` inside a name as `%3B`, `%3D` and `%25`. A rule that is not understood is ignored. [What these options leave alone](features.md#windows-in-their-own-workspace).
 
 ### Animations
 

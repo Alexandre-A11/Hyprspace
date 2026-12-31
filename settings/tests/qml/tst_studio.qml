@@ -299,7 +299,7 @@ Item {
 
         function openStorage() {
             findChild(studio, "search").text = ""
-            studio.page = 8
+            studio.page = 9
             wait(0)
             verify(findChild(studio, "storagePanel").visible)
         }
@@ -550,7 +550,7 @@ Item {
                 verify(focused() && focused().visible && focused().enabled, "focus survives " + name)
             }
             studio.focusSearch()
-            press("page:8")
+            press("page:9")
             for (let n = 0; n < 80 && focused().objectName !== "profileName"; ++n)
                 keyClick(Qt.Key_Tab)
             for (const ch of "Work")
@@ -564,7 +564,7 @@ Item {
             verify(studio.reviewing)
             press("apply")
             compare(fakeSetup.fakeValue("panelHeight"), 250)
-            press("page:8")
+            press("page:9")
             press("profileMore:" + id)
             press("profileRemove:" + id)
             compare(focused().objectName, "profileRemove:" + id) // stays put to confirm
@@ -682,6 +682,140 @@ Item {
             const x = luminance(a), y = luminance(b)
             return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
         }
+        function openRules(windows) {
+            fakeSetup.openWindows(JSON.stringify((windows || ["discord", "Spotify", "org.gnome.Calculator"]).map(c => ({ class: c, initialClass: c, title: "Window of " + c }))))
+            studio.go(8)
+            tryVerify(() => findChild(studio, "appRules").visible && !fakeSetup.controller.busy && fakeSetup.controller.openApps.length > 0, 5000)
+            wait(20)
+        }
+        function setLive(per, rules) {
+            fakeSetup.setFakeValue("workspacePerWindow", per)
+            fakeSetup.setFakeValue("workspaceAppRules", rules)
+            fakeSetup.controller.refresh()
+            waitIdle()
+        }
+
+        function test_rulesFromOpenAppsToSaved() {
+            failOnWarning(/AppRulesSection/)
+            integrate()
+            openRules()
+            verify(!findChild(studio, "preview").visible)
+            compare(findChild(studio, "appAdd:2").text, "Calculator")
+            click("appAdd:0")
+            compare(studio.draft.workspaceAppRules, "discord=own") // windows are not separated yet
+            click("appAdd:0") // the next one took its place
+            compare(studio.draft.workspaceAppRules, "discord=own;Spotify=own")
+            click("rule:0:group")
+            click("rule:1:group") // joins the group that exists
+            compare(studio.draft.workspaceAppRules, "discord=group:Group%201;Spotify=group:Group%201")
+            compare(findChild(studio, "ruleHelp:0").text, "Opens in the same workspace as Spotify.")
+            typeInto(findChild(studio, "ruleGroupName:0"), "Chat; music")
+            compare(studio.draft.workspaceAppRules, "discord=group:Chat%3B%20music;Spotify=group:Chat%3B%20music")
+            click("ruleNewGroup:1")
+            compare(studio.draft.workspaceAppRules, "discord=group:Chat%3B%20music;Spotify=group:Group%201")
+            click("ruleGroup:1:0")
+            click("switch:workspacePerWindow")
+            click("appAdd:0")
+            compare(controller().appRules(studio.draft.workspaceAppRules).rules[2].placement, "here") // now an exception
+            studio.review()
+            compare(findChild(studio, "state:workspaceAppRules").text,
+                    "No rules  →  Discord: group Chat; music; Spotify: group Chat; music; Calculator: where I am")
+            applyDraft()
+            compare(fakeSetup.fakeValue("workspacePerWindow"), 1)
+            compare(fakeSetup.fakeValue("workspaceAppRules"), "discord=group:Chat%3B%20music;Spotify=group:Chat%3B%20music;org.gnome.Calculator=here")
+            click("save")
+            waitIdle()
+            compare(studio.savedValues.workspaceAppRules, fakeSetup.fakeValue("workspaceAppRules"))
+            verify(fakeSetup.readFile("horizon-studio.lua").indexOf('workspaceAppRules = "discord=group:Chat%3B%20music;') > 0)
+        }
+        function controller() { return fakeSetup.controller }
+
+        function test_rulesTypedRemovedAndUndone() {
+            failOnWarning(/AppRulesSection/)
+            setLive(0, "mpv=here")
+            openRules(["mpv"])
+            compare(findChild(studio, "appAdd:0"), null)
+            verify(findChild(studio, "appsHint").text !== "")
+            typeInto(findChild(studio, "appOther"), "MPV") // already there
+            compare(studio.pendingCount, 0)
+            typeInto(findChild(studio, "appOther"), "steam app")
+            compare(findChild(studio, "appOther").text, "")
+            compare(studio.draft.workspaceAppRules, "mpv=here;steam%20app=own")
+            click("ruleRemove:0")
+            click("ruleRemove:0")
+            compare(studio.draft.workspaceAppRules, "")
+            verify(focused() && focused().enabled)
+            applyDraft()
+            compare(fakeSetup.fakeValue("workspaceAppRules"), "")
+            click("undo")
+            waitIdle()
+            compare(fakeSetup.fakeValue("workspaceAppRules"), "mpv=here")
+        }
+
+        function test_rulesWrittenByHandAreExplained() {
+            setLive(0, " firefox = own ; mpv = sideways")
+            openRules()
+            verify(findChild(studio, "rulesNotClean").visible)
+            compare(findChild(studio, "ruleName:0").text, "Firefox")
+            compare(studio.pendingCount, 0) // looking changes nothing
+            click("rule:0:here")
+            compare(studio.draft.workspaceAppRules, "firefox=here")
+            verify(!findChild(studio, "rulesNotClean").visible)
+        }
+
+        function test_rulesFromSearchAndUnread() {
+            findChild(studio, "search").text = "app rules"
+            wait(0)
+            click("rules:workspaceAppRules")
+            compare(studio.page, 8)
+            verify(!findChild(studio, "rules:workspaceAppRules").visible)
+            fakeSetup.breakReads("workspaceAppRules")
+            fakeSetup.controller.refresh()
+            waitIdle()
+            verify(!findChild(studio, "appOtherAdd").enabled)
+        }
+
+        function test_rulesByKeyboard() {
+            openRules()
+            studio.focusSearch()
+            const press = name => {
+                for (let n = 0; n < 80 && focused().objectName !== name; ++n)
+                    keyClick(Qt.Key_Tab)
+                compare(focused().objectName, name)
+                keyClick(Qt.Key_Return)
+                wait(20)
+                verify(focused() && focused().visible && focused().enabled, "focus survives " + name)
+            }
+            press("appAdd:0")
+            press("rule:0:group")
+            compare(focused().objectName, "rule:0:group") // the row stays, and so does the focus
+            press("ruleRemove:0")
+            compare(studio.pendingCount, 0)
+        }
+
+        function test_rulesFitSmallWindows_data() { return [{ tag: "en", pt: false }, { tag: "pt", pt: true }] }
+        function test_rulesFitSmallWindows(row) {
+            host.width = 850; host.height = 600
+            studio.pt = row.pt
+            const long = "chrome-" + "abcdefghijklmnop".repeat(4) + "-Default"
+            setLive(1, controller().appRulesText([{ app: long, placement: "own", group: "" }, { app: "discord", placement: "group", group: "W".repeat(40) },
+                                                  { app: "Spotify", placement: "group", group: "W".repeat(40) }]))
+            openRules([long, "org.gnome.Calculator", "steam"])
+            checkFit(studio, "rules")
+            const found = controls(findChild(studio, "appRules"), []).map(i => ({ n: i.objectName, r: i.mapToItem(studio, 0, 0, i.width, i.height) }))
+            verify(found.length > 15)
+            for (let a = 0; a < found.length; ++a)
+                for (let b = a + 1; b < found.length; ++b) {
+                    const p = found[a].r, q = found[b].r
+                    verify(p.x + p.width <= q.x + 1 || q.x + q.width <= p.x + 1 || p.y + p.height <= q.y + 1 || q.y + q.height <= p.y + 1, found[a].n + " over " + found[b].n)
+                }
+            click("rule:0:here")
+            studio.review()
+            wait(20)
+            checkFit(studio, "rules review")
+            host.width = 1180; host.height = 820
+        }
+
         function test_contrastInBothThemes() {
             for (const dark of [true, false]) {
                 Theme.dark = dark
@@ -721,7 +855,7 @@ Item {
             host.width = row.w; host.height = row.h
             studio.pt = row.pt
             studio.advanced = true
-            for (let page = 0; page < 9; ++page) {
+            for (let page = 0; page < 10; ++page) {
                 studio.go(page)
                 wait(20)
                 checkFit(studio, "page " + page)
@@ -825,8 +959,8 @@ Item {
         function controls(item, out) {
             if (!item.visible)
                 return out
-            if (/^(switch|slider|number|default|option|drop|page|remove|restore|profile[A-Z][A-Za-z]*):/.test(item.objectName)
-                || ["search", "refresh", "theme", "language", "advanced", "profileName", "profileCreate", "profileImport", "profileCopies", "review", "discard", "apply", "back", "undo", "save"].indexOf(item.objectName) >= 0)
+            if (/^(rule|ruleRemove|ruleGroup|ruleNewGroup|ruleGroupName|appAdd|rules|switch|slider|number|default|option|drop|page|remove|restore|profile[A-Z][A-Za-z]*):/.test(item.objectName)
+                || ["search", "refresh", "theme", "language", "advanced", "profileName", "profileCreate", "profileImport", "profileCopies", "review", "discard", "apply", "back", "undo", "save", "appsRefresh", "appOther", "appOtherAdd"].indexOf(item.objectName) >= 0)
                 out.push(item)
             for (const child of item.children)
                 controls(child, out)
@@ -835,7 +969,7 @@ Item {
         function test_controlsDoNotOverlap() {
             host.width = 850; host.height = 600
             studio.advanced = true
-            for (let page = 0; page < 9; ++page) {
+            for (let page = 0; page < 10; ++page) {
                 studio.go(page)
                 wait(20)
                 const list = findChild(studio, "settingsList")
@@ -926,6 +1060,19 @@ Item {
             shot("17-perfis-850-claro")
             Theme.dark = true
             host.width = 1180; host.height = 820
+            setLive(1, "discord=group:Conversa;Spotify=group:Conversa;org.gnome.Calculator=here")
+            openRules(["discord", "Spotify", "org.gnome.Calculator", "firefox", "steam", "org.telegram.desktop"])
+            shot("18-janelas-e-apps")
+            click("rule:2:own")
+            studio.review()
+            shot("19-regras-em-revisao")
+            studio.discard()
+            host.width = 850; host.height = 600
+            studio.pt = false
+            Theme.dark = false
+            openRules(["firefox", "steam"])
+            shot("20-windows-850-light")
+            Theme.dark = true
             studio.pt = false
             host.width = 850; host.height = 600
             studio.go(5)

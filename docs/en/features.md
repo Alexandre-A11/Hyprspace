@@ -21,6 +21,19 @@ With `autoScroll` enabled, the strip moves only while there is hidden content in
 
 With `autoScrollAcceleration` enabled, speed ranges from 20% to 100% of `autoScrollSpeed` depending on proximity to the edge. Without acceleration, speed is constant. Setting either width or speed to zero disables both behaviors.
 
+## Windows in their own workspace
+
+With `workspacePerWindow`, every new window opens in the next free workspace of the same monitor and the view follows it. If the current workspace is empty, the window stays there. Rules per app make exceptions: an app can always open apart, always open where you are, or share a workspace with a group of apps, whatever its number. Both are off until you set them. [Options and examples](configuration.md#windows-and-apps).
+
+These stay where Hyprland puts them:
+
+- Dialogs and other windows that belong to an app.
+- With the general option, small windows of fixed size. Give the app a rule to separate them.
+- Windows with a workspace set by your own window rules, on a special workspace, pinned or opened as a tab of a window group.
+- Windows already open. You can still move any window by hand.
+
+A window that opens out of sight, or that asks not to be focused, is placed without changing what you see.
+
 ## Horizon Studio
 
 [Horizon Studio](studio.md) is an optional application to adjust appearance and behavior with a preview.

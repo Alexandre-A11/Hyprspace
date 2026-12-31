@@ -30,6 +30,7 @@ class Setup : public QObject {
     Q_INVOKABLE void     setFakeValue(const QString& key, const QVariant& value) { fake->state.insert(key, value); }
     Q_INVOKABLE void     rejectWrites(const QString& key) { fake->rejectWrites.insert(key); }
     Q_INVOKABLE void     breakReads(const QString& key) { fake->malformedKeys.insert(key); }
+    Q_INVOKABLE void     openWindows(const QString& json) { fake->clients = json.toUtf8(); }
     Q_INVOKABLE void     timeoutWrites() { fake->evalTimeout = true; }
     Q_INVOKABLE int      evalCount() const { return fake->evalCount(); }
     // Simulated configuration files, always in a temporary directory.
