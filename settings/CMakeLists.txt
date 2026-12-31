@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 project(HyprspaceSettings LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+include(GNUInstallDirs)
 
 option(HORIZON_BUILD_TESTS "Build Horizon Studio automated tests" ON)
 
@@ -59,6 +60,13 @@ target_link_libraries(horizon_ui PRIVATE Qt6::Quick Qt6::QuickControls2)
 
 qt_add_executable(hyprspace-settings main.cpp)
 target_link_libraries(hyprspace-settings PRIVATE horizon_core horizon_uiplugin Qt6::Quick Qt6::QuickControls2)
+
+# The menu entry holds the full path, so it also works when a graphical session does
+# not have the folder in PATH. Choose the prefix when configuring, not when installing.
+configure_file(packaging/hyprspace-settings.desktop.in hyprspace-settings.desktop @ONLY)
+install(TARGETS hyprspace-settings RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/hyprspace-settings.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES ../assets/brand/app-icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME hyprspace-settings.svg)
 
 if(HORIZON_BUILD_TESTS)
     enable_testing()

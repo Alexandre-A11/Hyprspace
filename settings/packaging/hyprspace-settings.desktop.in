@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Horizon Studio
+GenericName=Hyprspace Settings
+GenericName[pt_BR]=Ajustes do Hyprspace
+Comment=Adjust the Hyprspace overview with a preview
+Comment[pt_BR]=Ajuste a visão geral do Hyprspace com prévia
+Exec="@CMAKE_INSTALL_FULL_BINDIR@/hyprspace-settings"
+Icon=hyprspace-settings
+Terminal=false
+StartupNotify=true
+StartupWMClass=hyprspace-settings
+Categories=Settings;DesktopSettings;Qt;
+Keywords=Hyprland;Hyprspace;overview;workspace;window;
+Keywords[pt_BR]=Hyprland;Hyprspace;visão geral;área de trabalho;janela;

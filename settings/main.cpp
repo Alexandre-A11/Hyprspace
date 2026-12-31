@@ -12,6 +12,7 @@ int main(int argc, char** argv) {
     QGuiApplication app(argc, argv);
     app.setOrganizationName("Hyprspace");
     app.setApplicationName("HorizonStudio");
+    app.setDesktopFileName("hyprspace-settings"); // window class, menu entry and icon
     QQuickStyle::setStyle("Basic");
 
     const bool smokeTest = app.arguments().contains("--smoke-test");
